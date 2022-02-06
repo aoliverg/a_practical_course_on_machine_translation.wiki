@@ -3,7 +3,8 @@
 En aquest annex presentarem les comandes bàsiques de Unix que cal conèixer si pretenem executar algun programa o script sota Terminal. Es pot considerar una guia bàsica de supervivència de Unix. L'ús de Terminal de Linux o Mac és molt similar al de la pantalla de Símbolo de sistema en Windows, però algunes instruccions difereixen.
 
 Fem primer una petita introducció  escrita de les comandes bàsiques i al final presentem un vídeo resum.
-Executar Terminal
+
+## Executar Terminal
 
 Això dependrà de si estàs en Mac o Linux i de la distribució de Linux. Però en totes elles es diu Terminal i es pot cercar on estan totes les aplicacions.
 
