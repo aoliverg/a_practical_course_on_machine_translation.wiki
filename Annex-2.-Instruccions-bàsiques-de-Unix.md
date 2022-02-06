@@ -124,4 +124,4 @@ Disposem de molts tutorials i ajuts de Unix a internet (un resum d'instruccions 
 
 ## Vídeos explicatius
 
-Podeu trobar l'explicació de les instruccions bàsiques en aquest vídeo.
+Podeu trobar l'explicació de les instruccions bàsiques en aquest [vídeo](https://youtu.be/YkM7UOOVoeE).
