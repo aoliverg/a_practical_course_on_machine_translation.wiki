@@ -4,7 +4,9 @@ Muchas de las operaciones que llevaremos a cabo para procesar corpus y entrenar 
 
 # Windows Subsystem for Linux
 
-En Windows 10 (actualización reciente) o superior tenemos disponible el *Windows Subsystem for Linux*, que nos permite ejecutar un entorno Linux completo en nuestro ordenador. La instalación de este entorno es sencilla y se detalla en el siguiente enlace: [https://docs.microsoft.com/es-es/windows/wsl/install](https://docs.microsoft.com/es-es/windows/wsl/install)
+En Windows 10 (actualización reciente) o superior tenemos disponible el *Windows Subsystem for Linux* (WSL), que nos permite ejecutar un entorno Linux completo en nuestro ordenador. La instalación de este entorno es sencilla y se detalla en el siguiente enlace: [https://docs.microsoft.com/es-es/windows/wsl/install](https://docs.microsoft.com/es-es/windows/wsl/install)
+
+En WSL se pueden instalar diferentes distribuciones de Linux. Para realizar este curso te recomendamos Ubuntu 20.04, aunque en principio con cualquier otra distribución podrías hacer todas las actividades.
 
 Una vez instalado el sistema, tendremos un sistema Linux con un sistema de directorios propio de Linux. Ahora bien, será también posible acceder a las unidades del sistema Windows, ya que se montan automáticamente cada vez que pongamos en marcha el subsistema Linux. Si queremos acceder a la unidad C de Windows, podemos hacer:
 
@@ -12,3 +14,30 @@ Una vez instalado el sistema, tendremos un sistema Linux con un sistema de direc
 
 Si utilizamos una unidad de Windows mientras trabajamos con el subsistema Linux, podremos hacer las operaciones habituales de archivos tanto desde Linux, como desde Windows. Por ejemplo, queremos crear un directorio y no nos acordamos del comando Linux, podemos abrir el Explorador de archivos de Windows y crear el subdirectorio con esta aplicación. También podremos editar los archivos con nuestro editor favorito de Windows.
 
+# Linux en máquina virtual
+
+Para poder utilizar máquias virtuales es necesario instalar un programa específico. Existen diversas opciones y en este curso proponemos el uso de VirtualBox (que está disponible tanto para Windows como para Linux y Mac). El proceso de obtención e instalación se explica en detalle en el siguiente enlace: [https://www.virtualbox.org/wiki/Downloads](https://www.virtualbox.org/wiki/Downloads)
+
+Un aspecto muy importante a tener en cuenta es si tu ordenador es de 32 o 64 bits y si el Sistema Operativo, independientemente de que sea Windows, Linux o Mac, es de 32 o 64 bits. Si es de 32 bits solo podréis utilizar máquinas virtuales de 32 bits y si es de 64 bits podréis utilizar tanto máquinas virtuales de 32 bits como de 64 bits. Comprueba si tu ordenador funciona con un sistema operativo de 32 o 64 bits. La mayororía de los sistemas actuales serán de 64 bits.
+
+Si VirtualBox no te funciona es posible que la posibilidad de virtualizar esté desactivada por Bios. Para solucionar este problema puedes consultar el siguiente [hilo del fórum](https://forums.virtualbox.org/viewtopic.php?f=6&t=63029) o bien consultar a tu profesor.
+
+#Importar una máquina virtual
+
+Puedes descargar e instalar la siguente máquina virtual:
+
+* [http://lpg.uoc.edu/MVS/UbuntuServer-20.04.ova](http://lpg.uoc.edu/MVS/UbuntuServer-20.04.ova)
+  
+que está en formato .ova.
+
+Para importar una máquina virtual seguid los siguientes pasos:
+
+    Descarga la máquina virtual
+    Abre Virtual Box y ves a File > Import Appliance
+    En unos minutos la máquina virtual estará disponible
+
+Acceso de la máquina virtual a la red
+
+Es importante que nuestra red de trabajo asigne una IP válida a la máquina que permita que podamos enviar y recuperar achivos de la máquina virtual y de acceso a Internet a la máquina cuando sea necesario.
+
+Para conseguir esto, antes de poner en marcha la máquina virtual tenemos que seleccionar la máquina e ir a Settings > Network y seleccionar la opción Attached to - Bridged adapter. En name seleccionar alguna ethX o wlanX dependiendo si estás conectados a la red por cable o por wifi. La pantalla de configuración tendría que quedar de manera parecida a la que aparece en la siguiente figura:
