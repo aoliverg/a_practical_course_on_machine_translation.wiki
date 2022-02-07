@@ -26,7 +26,7 @@ Si VirtualBox no te funciona es posible que la posibilidad de virtualizar esté 
 
 Puedes descargar e instalar la siguente máquina virtual:
 
-* [http://lpg.uoc.edu/MVS/UbuntuServer-20.04.ova](http://lpg.uoc.edu/MVS/UbuntuServer-20.04.ova)
+* [lpg.uoc.edu/MT-course/UbuntuServer-20.04.ova](lpg.uoc.edu/MT-course/UbuntuServer-20.04.ova)
   
 que está en formato .ova.
 
