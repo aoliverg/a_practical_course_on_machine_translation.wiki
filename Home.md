@@ -49,7 +49,7 @@ Part F. Integració de traducció automàtica en entorns de traducció professio
 
 Annex 1. Fent servir Linux en el teu ordinador
 
-Annex 2. Instruccions bàsiques de Unix
+[Annex 2. Instruccions bàsiques de Unix](https://github.com/aoliverg/a_practical_course_on_machine_translation/wiki/Anexo-2.-Instrucciones-b%C3%A1sicas-de-Unix)
 
 Annex 3. Corpus paral·lels: obtenció, creació i preprocessament
 
@@ -63,7 +63,7 @@ Annex 7. OpenNMT: obtenció i instal·lació
 
 ## Índice
 
-Parte A. Traducción automática basada en reglas - Apertium
+[Parte A. Traducción automática basada en reglas - Apertium](https://github.com/aoliverg/a_practical_course_on_machine_translation/wiki/Part-A.-Traducci%C3%B3-autom%C3%A0tica-basada-en-regles---Apertium)
 
 Parte B. Traducción automática estadística - Moses
 
@@ -75,9 +75,9 @@ Parte E. Evaluación humana de sistemas de traducción automática - PosEdiOn
 
 Parte F. Integración de traducción automática en entornos de traducción profesional
 
-Anexo 1. Utilizando Linux en tu ordenador
+[Anexo 1. Utilizando Linux en tu ordenador](https://github.com/aoliverg/a_practical_course_on_machine_translation/wiki/Anexo-1.-Utilizando-Linux-en-tu-ordenador)
 
-Anexo 2. Instrucciones básicas de Unix
+[Anexo 2. Instrucciones básicas de Unix](https://github.com/aoliverg/a_practical_course_on_machine_translation/wiki/Annex-2.-Instruccions-b%C3%A0siques-de-Unix)
 
 Anexo 3. Corpus paralelos: obtención, creación y preprocesamiento
 
