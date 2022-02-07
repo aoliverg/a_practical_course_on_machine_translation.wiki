@@ -22,7 +22,7 @@ Un aspecto muy importante a tener en cuenta es si tu ordenador es de 32 o 64 bit
 
 Si VirtualBox no te funciona es posible que la posibilidad de virtualizar esté desactivada por Bios. Para solucionar este problema puedes consultar el siguiente [hilo del fórum](https://forums.virtualbox.org/viewtopic.php?f=6&t=63029) o bien consultar a tu profesor.
 
-#Importar una máquina virtual
+## Importar una máquina virtual
 
 Puedes descargar e instalar la siguente máquina virtual:
 
@@ -32,12 +32,85 @@ que está en formato .ova.
 
 Para importar una máquina virtual seguid los siguientes pasos:
 
-    Descarga la máquina virtual
-    Abre Virtual Box y ves a File > Import Appliance
-    En unos minutos la máquina virtual estará disponible
+* Descarga la máquina virtual
+* Abre Virtual Box y ves a File > Import Appliance
+* En unos minutos la máquina virtual estará disponible
 
-Acceso de la máquina virtual a la red
+## Acceso de la máquina virtual a la red
 
 Es importante que nuestra red de trabajo asigne una IP válida a la máquina que permita que podamos enviar y recuperar achivos de la máquina virtual y de acceso a Internet a la máquina cuando sea necesario.
 
-Para conseguir esto, antes de poner en marcha la máquina virtual tenemos que seleccionar la máquina e ir a Settings > Network y seleccionar la opción Attached to - Bridged adapter. En name seleccionar alguna ethX o wlanX dependiendo si estás conectados a la red por cable o por wifi. La pantalla de configuración tendría que quedar de manera parecida a la que aparece en la siguiente figura:
+Para conseguir esto, antes de poner en marcha la máquina virtual tenemos que seleccionar la máquina e ir a *Settings > Network* y seleccionar la opción *Attached to - Bridged adapter*. En name seleccionar alguna *ethX* o *wlanX* dependiendo si estás conectados a la red por cable o por wifi. La pantalla de configuración tendría que quedar de manera parecida a la que aparece en la siguiente figura:
+
+![](https://github.com/aoliverg/imageswiki/blob/main/MVnetwork.png)
+
+## Carga y descarga de archivos a la máquina virtual (o cualquier servidor)
+
+Cuando trabajemos con una máquina virtual o con un servidor externo necesitaremos transferir archivos, tanto desde nuestro ordenador a la máquina virtual o servidor como de la máquina virtual o servidor a nuestro ordenador. Esto lo podemos hacer de dos maneras:
+
+* Desde el propio terminal de Linux o Mac, y desde el Símbolo de sistema de Windows (en algunas updates de Windows 10), mediante la instrucción **scp**. Para transferir el archivo *texto.txt* de nuestro ordenador (si está en el directorio de trabajo del Terminal, si no, hay que indicar la ruta completa), al servidor (con IP 123.456.789 y con el usuario llamado "usuario") al directorio /home/usuario/directoriodellegada, podemos escribir:
+
+```scp texto.txt usuario@123.456.789:/home/usuario/directoriodellegada``` 
+
+Si queremos transferir del servidor al ordenador podemos hacer:
+
+```scp usuario@123.456.789:/home/usuario/directoriodellegada/texto.txt .```
+
+Recuerda que si trabajas con las máquinas virtuales que ofrecemos el usuario es mtuoc y la contraseña mtuoc.
+
+Para saber la IP que tiene asignada la máquina virtual tienes que escribir:
+
+```ifconfig```
+
+Y la IP será la cifra junto a inet (213.73.33.35) en siguiente ejemplo:
+
+![](https://github.com/aoliverg/imageswiki/blob/main/IPMV.png)
+
+Si el servidor utiliza para ssh un puerto diferente del estándar (el 22) tendremos que añadir -P y el puerto (en el ejemplo el 5555):
+
+```scp -P 5555 texto.txt :/home/usuario/directoriodellegada```
+
+```scp -P 5555 :/home/usuario/directoriodellegada/texto.txt .```
+
+Atención, la **P** va en mayúsculas, a diferencia de cuando especificamos el puerto con ssh que va en minúscula.
+
+## Tanto en Linux como en Windows y Mac podemos utilizar la aplicación Filezila. 
+
+![](https://github.com/aoliverg/imageswiki/blob/main/Filezilla.png)
+
+Una vez proporcionados los datos de acceso veremos dos listas de archivo, la izquierda correspondiente al ordenador local y la derecha al servidor. El uso es muy intuitivo y toda la información se puede encontrar en la documentación del programa. Recordad que los cambios que se puedan producir fuera de Filezilla no se actualizan automáticamente en la pantalla del programa y es necesario hacer clic en el botón *Refresh the file and folder list*.
+
+
+Cuando trabajemos con el servidor necesitaremos transferir archivos, tanto desde nuestro ordenador al servidor como del servidor a nuestro ordenador. Esto lo podemos hacer de dos maneras:
+
+    Desde el propio terminal de Linux o Mac, y desde el Símbolo de sistema de Windows (en algunas updates de Windows 10), mediante la instrucción scp. Para transferir el archivo texto.txt de nuestro ordenador (si está en el directorio de trabajo del Terminal, si no, hay que indicar la ruta completa), al servidor (con IP 123.456.789 y con el usuario llamado "usuario") al directorio /home/usuario/directoriodellegada, podemos escribir:
+
+scp texto.txt usuario@123.456.789:/home/usuario/directoriodellegada
+
+Si queremos transferir del servidor al ordenador podemos hacer:
+
+scp usuario@123.456.789:/home/usuario/directoriodellegada/texto.txt .
+
+Recuerda que si trabajas con las máquinas virtuales que ofrecemos el usuario es mtuoc y la contraseña mtuoc.
+
+Para saber la IP que tiene asignada la máquina virtual tienes que escribir:
+
+ifconfig
+
+Y la IP será la cifra junto a inet (213.73.33.35) en siguiente ejemplo:
+
+IPMV.png
+
+Si el servidor utiliza para ssh un puerto diferente del estándar (el 22) tendremos que añadir -P y el puerto (en el ejemplo el 5555):
+
+scp -P 5555 texto.txt :/home/usuario/directoriodellegada
+
+scp -P 5555 :/home/usuario/directoriodellegada/texto.txt .
+
+Atención, la P va en mayúsculas, a diferencia de cuando especificamos el puerto con ssh que va en minúscula.
+
+    Tanto en Linux como en Windows y Mac podemos utilizar la aplicación Filezila. 
+
+Filezilla.png
+
+Una vez proporcionados los datos de acceso veremos dos listas de archivo, la izquierda correspondiente al ordenador local y la derecha al servidor. El uso es muy intuitivo y toda la información se puede encontrar en la documentación del programa. Recordad que los cambios que se puedan producir fuera de Filezilla no se actualizan automáticamente en la pantalla del programa y es necesario hacer clic en el botón Refresh the file and folder list.
