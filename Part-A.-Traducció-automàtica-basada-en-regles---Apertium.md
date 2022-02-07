@@ -338,7 +338,7 @@ Ahora podéis instalar los pares deseados de la misma manera.
 
 # Traducir con Apertium en el terminal
 
-## Traducción de texto:
+## Traducción de texto
 
 Para llamar a Apertium y conocer los parámetros de entrada podemos escribir en el terminal:
 
