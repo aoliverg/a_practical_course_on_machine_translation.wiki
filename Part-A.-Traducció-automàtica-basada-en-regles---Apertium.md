@@ -77,36 +77,11 @@ USAGE: apertium [-d datadir] [-f format] [-u] <direction> [in [out]]
 
 Ahora ya tenemos el programa Apertium instalado, y los datos lingüísticos para los pares inglés-español y español-catalán. Si quieres, puedes instalar otros pares de lengua. Para ver los pares de lenguas disponibles en el repositorio, puedes escribir:
 
-
-
-Podemos probar Apertium haciendo:
-
-echo "Hoy hace un día muy bonito" | apertium spa-cat
-
-Que nos ofrecerá la traducción:
-
-Avui fa un dia molt bonic
-
-Con los mismos datos lingüísticos podemos traducir en la dirección catalán - español
-
-echo "M'agrada jugar a futbol" | apertium cat-spa
-
-Que da la traducción:
-
-Me gusta jugar a fútbol.
-
-No todos los pares de lenguas ofrecen la misma calidad. Si probamos el español-inglés obtenemos:
-
-echo "Hoy hace un día muy bonito" | apertium es-en
-
-Today it does a very beatiful day.
-
-Hay más datos lingüísticos disponibles, puede verlos todos:
-
-apt-cache search apertium
+``` apt-cache search apertium```
 
 Y nos aparecerán todos los paquetes relacionados con Apertium, y entre ellos muchos pares de lengua:
 
+```
 hunspell-an - Aragonese dictionary for hunspell
 
 apertium - Shallow-transfer machine translation engine
@@ -130,11 +105,36 @@ apertium-en-es - Apertium translation data for the English-Spanish pair
 apertium-eo-ca - Apertium translation data for the Esperanto-Catalan pair
 
 apertium-eo-es - Apertium translation data for the Esperanto-Spanish pair
+...
+``` 
 
-....
+Podemos probar Apertium haciendo:
+
+```echo "Hoy hace un día muy bonito" | apertium spa-cat```
+
+Que nos ofrecerá la traducción:
+
+```Avui fa un dia molt bonic```
+
+Con los mismos datos lingüísticos podemos traducir en la dirección catalán - español
+
+```echo "M'agrada jugar a futbol" | apertium cat-spa```
+
+Que da la traducción:
+
+```Me gusta jugar a fútbol.```
+
+No todos los pares de lenguas ofrecen la misma calidad. Si probamos el español-inglés obtenemos:
+
+```
+echo "Hoy hace un día muy bonito" | apertium es-en
+
+Today it does a very beatiful day.
+```
 
 Podemos comprobar los pares de lenguas instalados escribiendo:
 
+```
 apertium -l
 
   cat-disam
@@ -168,22 +168,21 @@ apertium -l
   spa-morph
 
   spa-tagger
+``` 
 
-Además de los pares de lenguas normales, veremos que hay unos pares especiales que nos permiten realizar el proceso hasta un cierto punto (cosa que utilizaremos en una de las actividades). Por ejemplo:
-
-echo "El nen menja un entrepà" | apertium cat-tagger 
-
-^El<det><def><m><sg>$ ^nen<n><m><sg>$ ^menjar<vblex><pri><p3><sg>$ ^un<det><ind><m><sg>$ ^entrepà<n><m><sg>$^.<sent>
-1.2.c. Instalación a partir de las fuentes
+## Instalación a partir de las fuentes
 
 Creamos un directorio:
 
-mkdir apertium
+```mkdir apertium```
 
-cd apertium
+Vamos a este directorio:
+
+```cd apertium```
 
 Instalamos los prerequisitos:
 
+```
 sudo apt-get install dh-autoreconf
 
 sudo apt-get install libxml2-utils
@@ -217,13 +216,17 @@ make
 sudo make install
 
 cd ..
+```
 
 Si en algún paso tenemos algún error de librerías, versiones, etc. podemos instalar el siguiente paquete y probablemente se solucionará el problema:
 
+```
 sudo apt-get install apertium-all-dev
+```
 
 Obtenemos e instalamos Apertium:
 
+```
 git clone https://github.com/apertium/apertium.git
 
 cd apertium
@@ -235,11 +238,11 @@ make
 sudo make install
 
 cd ..
+```
 
-Ahora podemos instalar los pares de lenguas de nuestro interés. 
+Ahora podemos instalar los pares de lenguas de nuestro interés. Antes de instalar los pares de lenguas, tenemos que obtener e instalar 'apertium-lex-tools
 
-Antes de instalar los pares de lenguas, tenemos que obtener e instalar 'apertium-lex-tools
-
+```
 git clone https://github.com/apertium/apertium-lex-tools.git
 
 cd apertium-lex-tools
@@ -251,11 +254,13 @@ make
 sudo make install
 
 cd ..
+```
 
 Para instalar el par de lenguas spa-cat (en las dos direcciones), tenemos que instalar:
 
 Los datos del español:
 
+```
 git clone https://github.com/apertium/apertium-spa.git
 
 cd apertium-spa
@@ -267,9 +272,11 @@ make
 sudo make install
 
 cd ..
+```
 
 Los datos del catalán:
 
+```
 git clone https://github.com/apertium/apertium-cat.git
 
 cd apertium-cat
@@ -295,9 +302,11 @@ make
 sudo make install
 
 cd ..
+```
 
 Ahora ya tenemos el par spa-cat (en las dos direcciones). Podemos comprobarlo haciendo:
 
+```
 apertium -l
 
 cat-disam
@@ -316,38 +325,30 @@ cat-disam
   spa-gener
   spa-morph
   spa-tagger
- 
+```
 
 Y probar el sistema
 
+```
 echo "Esto es una prueba." | apertium spa-cat
 Això és una prova.
+```
 
 Ahora podéis instalar los pares deseados de la misma manera.
 
-En la máquina virtual con Apertium ya instalado proporciono los siguientes pares:
+# Traducir con Apertium en el terminal
 
-spa-cat
-
-cat-spa
-
-eng-spa
-
-spa-eng
-
-eng-cat
-
-cat-eng
-1.2.d. Ejecución del traductor a través del terminal
-
-Traducción de texto
+## Traducción de texto:
 
 Para llamar a Apertium y conocer los parámetros de entrada podemos escribir en el terminal:
 
+```
 apertium -h
+```
 
 Y nos aparecerá una ayuda con los parámetros que podemos utilizar.
 
+```
 USAGE: apertium [-d datadir] [-f format] [-u] <direction> [in [out]]
  -d datadir       directory of linguistic data
  -f format        one of: txt (default), html, rtf, odt, docx, wxml, xlsx, pptx,
@@ -362,31 +363,38 @@ USAGE: apertium [-d datadir] [-f format] [-u] <direction> [in [out]]
  direction        typically, LANG1-LANG2, but see modes.xml in language data
  in               input file (stdin by default)
  out              output file (stdout by default)
+````
 
 De manera general podremos utilizar Apertum para traducir una oración haciendo_
 
+```
 echo "Avui fa un dia molt bonic." | apertium cat-spa
+```
 
 Fijaos que por defecto marca las palabras desconocidas con un asterisco:
 
+```
 echo "Two British tourists test positive for coronavirus." | apertium eng-spa
 Dos turistas británicos prueban positivos para *coronavirus.
+````
 
 Si queremos evitar que ponga el asterisco en las palabras desconocidas, podemos utilizar -u
 
+```
 echo "Two British tourists test positive for coronavirus." | apertium eng-spa -u
 Dos turistas británicos prueban positivos para coronavirus.
+```
 
-Traducción de archivos
+## Traducción de archivos
 
-Con Apertium también podemos traducir archivos en diversos formatos (txt, hetml. docx y odt). Para poder traducir archivos tendremos que tenerlos disponibles. Si trabajáis con la máquina virtual os conviene consultar el Anexo 3.
+Con Apertium también podemos traducir archivos en diversos formatos (txt, html. docx y odt). Para poder traducir archivos tendremos que tenerlos disponibles en nuestro entorno Linux.
 
 Una vez que dispongamos de los archivos los podremos traducir haciendo:
 
 (si es un txt no hace falta indicar el formato del archivo)
 
-apertium eng-spa texto-eng.txt traduccion-spa.txt
+```apertium eng-spa texto-eng.txt traduccion-spa.txt```
 
 (para otros formatos se tiene que indicar el formato)
 
-apertium eng-spa -f docx texto-eng.docx traduccion-spa.docx
+```apertium eng-spa -f docx texto-eng.docx traduccion-spa.docx```
