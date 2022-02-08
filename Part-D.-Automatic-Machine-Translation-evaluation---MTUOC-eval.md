@@ -30,7 +30,7 @@ You can also use de provided requirements.txt file:
 sudo pip3 install -r requirements.txt
 ```
 
-To calculate the TER metric, MTUOC-eval uses [tercom](https://github.com/jhclark/tercom) so you need to have the JRE (Java runtime environment) installed on your system.
+To calculate the TER metric, MTUOC-eval uses [tercom](https://github.com/jhclark/tercom) so you need to have the JRE (Java runtime environment) installed on your system. If you don't want to calculate this metric or you experience problems installing the JRE, you can deactivate the calculation of TER editing the configuration file, as explained below.
 
 # Running MTUOC-eval
 
