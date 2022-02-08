@@ -41,7 +41,7 @@ MTUOC-eval se distribuye en do versiones:
 
 ## Configuración de MTUOC-eval
 
-Several parameters of the tool can be configured editing the config.yaml file. This file can be edited in any text editor. The default parameters can be useful in most situations, so it's not compulsory to configure the tool. The config.yaml file contains the following information:
+Se pueden configurar diversos parámetros de la herramienta editando el archivo config.yaml file. Este archivo se puede editar en cualquier editor de textos. Los parámetros por defecto pueden ser adecuados en la mayoría de las situaciones, de manera que no suele ser necesario configurar la herramienta. El archivo config.yaml contiene la siguiente información:
 
 ```
 #For terminal and GUI versions:
@@ -68,27 +68,27 @@ Tokenizers:
   default: MTUOC_tokenizer_gen
 ```
 
-## Running the graphical user interface version
+## Ejecución de la versión con interfaz gráfica de usuario
 
-To start the GUI version double-click on the MTUOC-eval-GUI.py (MTUOC-eval-GUI.exe if you're using the Windows executableversion) from the file browser. The programs can also be started from the terminal. Once started, the following user interface is shown:
+Para poner en marcha la versión con interfaz gráfica se puede hacer doble clic en MTUOC-eval-GUI.py (o MTUOC-eval-GUI.exe si utilizas la versión ejecutable para Windows) en el explorador de archivos. Los programas también se pueden poner en marcha desde el terminal. The programs can also be started from the terminal. Once started, the following user interface is shown:
 
 ![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval.PNG)
 
-We need to perform the following actions:
+Tenemos que realizar las siguientes acciones:
 
-* Select the reference translations using the **Select References** button.
-* Select the machine translated segments using the button **Select Hypothesis** button.
-* Select the tokenizer for the target language using the **T.L. Tokenizer** list.
-* Tick the check box **Detailed results" if you want to perform detailed calculation on each segment. This will create a MS Excel and a tabbed text file with the detailed results. Please, keep in mind that calculating the metrics separately for each segment is a slow process.
-* Use the **Select Detailed** button to select the name of the file containing the detailed results. Both Excel and text file will hold the same name with different extensions.
-* Use the **Select Source** button to select the file containing the source language segments if you want to include them in the detailed file.
-* Press the button **Calculate** to start the calculation of the metrics.
+* Seleccionar las traducciones de referencia utilizando el botón **Select References**.
+* Seleccionar los segmentos traducidos automáticamente utilizando el botón **Select Hypothesis**.
+* Seleccionar el tokenizador para la lengua de llegada seleccionándolo de la lista deslegable **T.L. Tokenizer**. Si no aparece en la lista un tokenizador para la lengua de llegada, se puede utilizar el tokenizador genérico (MTUOC_tokenizer_gen).
+* Marca la casilla **Detailed results" si quiere realizar los cálculos detallados para cada segmento. Si se marca esta opción se creará un archivo MS Excel y un archivo de texto tabulado con los resultados detallados. Ten en cuenta que si el cálculo de todas las métricas para cada segmento es un proceso lento. 
+* Utiliza el botón **Select Detailed** para seleccionar el nombre del archivo que contendrá los resultados detallados. El archivo Excel y de texto tabulado tendrán el mismo nombre pero con extensiones diferentes.
+* Utiliza el botón **Select Source** para seleccionar el archivo que contiene los segmentos en la lengua de partida si quieres incluir estos segmentos en el archivo detallado.
+* Pulsa el botón **Calculate** para iniciar el cálculo de las métricas.
 
-After the calculation (when the Calculate button is released), go to the tab **Results**:
+Una vez finaliza el cálculo (cuando se libera el botón Calculate), ves a la pestaña **Results**:
 
 ![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval-results.PNG)
 
-The results can be copied to the clipboard using the button **Copy to clipboard**.
+Los resultados se pueden copiar al portapapeles utilizando el botón **Copy to clipboard**.
 
 If the detailed check box is selected, an Excel file with two tabs is created. In the **All tab** the global values are shown:
 
