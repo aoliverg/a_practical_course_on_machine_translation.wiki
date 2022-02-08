@@ -90,7 +90,7 @@ Una vez finaliza el cálculo (cuando se libera el botón Calculate), ves a la pe
 
 Los resultados se pueden copiar al portapapeles utilizando el botón **Copy to clipboard**.
 
-If the detailed check box is selected, an Excel file with two tabs is created. In the **All tab** the global values are shown:
+Si la casilla de selección **Detailed Reults** está marcada, se creará un archivo Excel con dos pestañas. En la pestaña **All* se muestran los valores globales:
 
 ![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval-excel.all.PNG)
 
