@@ -94,26 +94,26 @@ Si la casilla de selección **Detailed Reults** está marcada, se creará un arc
 
 ![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval-excel.all.PNG)
 
-And in the **Detailed tab** the source segment (if a source file is selected, otherwise this column is empty), the reference, the machine translated segment, the differences between the reference and the machine translated segment and the figures for the metrics are presented:
+En la pestaña **Detailed** se muestra el segmento en la lengua de partida (si se ha seleccionado el archivo correspondiente a la lengua de partida, si no se ha aseleccionad, la columna aparece vacía), la referencia, el segmento traducido automáticament, las diferencias entre la referencia y el segmento traducido automáticamente y los valores de las diferentes métricas:
 
 ![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval-excel.detailed.PNG)
 
-A text file is also created. The text file contains all the information of the detailed tab of the Excel file separated by tabulators:
+También se genera un archivo de texto. El archivo de texto contiene toda la información de la pestaña Detailed separada por tabuladores:
 
 ```
 IDENT.	Source.	Reference	Hyphotesis	DIFF.	BLEU	NIST	WER	TER	EditDistance
 1	The Observatory is the only institution of its kind in the Latin American region, and Colombia has even been invited to turn it into a regional observatory.	El OAG es el único de estas características en la región e incluso se ha invitado a Colombia a convertirlo en un Observatorio regional.	The Observatory is the only institution of its kind in the Latin American region, and Colombia has even been invited to turn it into a regional observatory.	El OA̶G̶b̲s̲e̲r̲v̲a̲t̲o̲r̲i̲o̲ es e̶la̲ único̶a̲ ̲i̲n̲s̲t̲i̲t̲u̲c̲i̲ó̲n̲ de e̶su̲t̶a̶s̶ c̶a̶r̶a̶c̶t̶e̶r̶í̶s̶tip̲o̲c̶a̶s̶ en la región d̲e A̲m̲é̲r̲i̲c̲a̲ ̲L̲a̲t̲ina̲,̲ ̲y̲c̶l̶u̶s̶o̶ se ha invitado a Colombia a convertirlo en un O̶o̲bservatorio regional.	0.3593	2.887	0.48	41.38	0.44
 ```
 
-## Running the command line version
+## Ejecución de la versión en línea de comandos
 
-To run and get the help of the command line version you should write in the terminal:
+Para ejecutar y obtener la ayuda de la versión para línea de comandos se tiene que escribir la siguiente instrucción en el terminal:
 
 ```
 python3 MTUOC-eval-lite.py -h
 ```
 
-The help of the program is shown:
+Se muestra la ayuda del programa:
 
 ```
 usage: MTUOC-eval-lite.py [-h] --tokenizer TOKENIZER --refs REFS --hyp HYP [--BLEU] [--NIST] [--WER] [--ED]
@@ -137,7 +137,7 @@ optional arguments:
   --source SOURCE       The file with the source segments (only needed to create the output file).
 ```
 
-If we don't indicate any measure, all of them will be calculated:
+Si no se especifica ninguna métrica concreta, se mostrarán los resultados de todas ellas:
 
 ```
 python3 MTUOC-eval.py --refs eval.es --hyp eval.en-Marian.es --tokenizer MTUOC_tokenizer_spa.py
@@ -148,7 +148,7 @@ WER:       0.4393
 TER:       0.4134
 ```
 
-If we want to get only BLEU and TER we can write:
+Si queremos obtener únicamente los valores de BLEU y TER podemos escribir:
 
 ```
 python3 MTUOC-eval.py --refs eval.es --hyp eval.en-Marian.es --tokenizer MTUOC_tokenizer_spa.py --BLEU --WER
@@ -156,5 +156,5 @@ BLEU:      0.4181
 WER:       0.4393
 ```
 
-If we indicate an output file with --outfile option, an Excel and text file will be created as in the version with GUI. If we want to include the source segments we should indicate the source file with the --source option.
+Si indicamos una archivo de salida con la opción --outfile, se crean un archivo Excel y uno de texto con la misma información que en la versión con la interfaz grafica. Si queremos incluir los segmentos en la lengua de partida lo podemos indicar con la opción --source.
  
