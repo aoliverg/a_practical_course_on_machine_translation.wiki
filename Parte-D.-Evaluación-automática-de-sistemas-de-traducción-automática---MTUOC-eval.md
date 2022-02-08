@@ -162,7 +162,7 @@ Si indicamos una archivo de salida con la opción --outfile, se crean un archivo
 
 Descarga MTUOC-eval o bien de su repositorio ([https://github.com/aoliverg/MTUOC-eval](https://github.com/aoliverg/MTUOC-eval)) o bien la versión ejecutable para Windows de [http://lpg.uoc.edu/MTUOC/MTUOC-eval-2.0-win.zip](http://lpg.uoc.edu/MTUOC/MTUOC-eval-2.0-win.zip).
 
-En los archivos de este repositorio, en el directorio PartD-files, tienes disponibles conjuntos de evaluación para evaluar Apertium para los siguientes pares de lenguas: eng-cat, eng-spa, fra-cat, fra-spa y spa-cat. Cada directorio contiene tres archivos (si tomamos como ejemplo el directorio eng-cat):
+En los archivos de este repositorio, en el directorio PartD-files, tienes disponibles conjuntos de evaluación para evaluar Apertium para los siguientes pares de lenguas: [eng-cat](https://github.com/aoliverg/a_practical_course_on_machine_translation/tree/main/partD-files/eng-cat), [eng-spa](https://github.com/aoliverg/a_practical_course_on_machine_translation/tree/main/partD-files/eng-spa), [fra-cat](https://github.com/aoliverg/a_practical_course_on_machine_translation/tree/main/partD-files/fra-cat), [fra-spa](https://github.com/aoliverg/a_practical_course_on_machine_translation/tree/main/partD-files/fra-spa) y [spa-cat](https://github.com/aoliverg/a_practical_course_on_machine_translation/tree/main/partD-files/spa-cat). Cada directorio contiene tres archivos (si tomamos como ejemplo el directorio eng-cat):
 
 * eval.en: Los segmentos en la lengua de partida, inglés en este caso.
 * eval.ca: Los segmentos en la lengua de llegada, catalán en este caso. Este archivo es el que se tiene que utilizar como referencia.
