@@ -157,4 +157,15 @@ WER:       0.4393
 ```
 
 Si indicamos una archivo de salida con la opción --outfile, se crean un archivo Excel y uno de texto con la misma información que en la versión con la interfaz grafica. Si queremos incluir los segmentos en la lengua de partida lo podemos indicar con la opción --source.
- 
+
+# Parte práctica
+
+Descarga MTUOC-eval o bien de su repositorio ([https://github.com/aoliverg/MTUOC-eval](https://github.com/aoliverg/MTUOC-eval)) o bien la versión ejecutable para Windows de [http://lpg.uoc.edu/MTUOC/MTUOC-eval-2.0-win.zip](http://lpg.uoc.edu/MTUOC/MTUOC-eval-2.0-win.zip).
+
+En los archivos de este repositorio, en el directorio PartD-files, tienes disponibles conjuntos de evaluación para evaluar Apertium para los siguientes pares de lenguas: eng-cat, eng-spa, fra-cat, fra-spa y spa-cat. Cada directorio contiene tres archivos (si tomamos como ejemplo el directorio eng-cat):
+
+* eval.en: Los segmentos en la lengua de partida, inglés en este caso.
+* eval.ca: Los segmentos en la lengua de llegada, catalán en este caso. Este archivo es el que se tiene que utilizar como referencia.
+* eval.en-Apertium.ca: Los segmentos en la lengua de partida traducidos automáticamente con Apertium a la lengua de llegada. Este archivo es el que se tiene que utilizar como hipótesis.
+
+Evalúa al menos dos pares de lenguas utilizando MTUOC-eval y los conjuntos de evaluación proporcionados.
