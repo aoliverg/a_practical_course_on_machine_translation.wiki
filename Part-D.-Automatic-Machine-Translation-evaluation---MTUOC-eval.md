@@ -70,7 +70,7 @@ Tokenizers:
 
 ## Running the graphical user interface version
 
-To start the GUI version double-click on the MTUOC-eval-GUI.py (MTUOC-eval-GUI.exe if you're using the Windows executableversion) from the file browser. The programs can also be started from the terminal. Once started, the following user interface is shown:
+To start the GUI version double-click on the MTUOC-eval.py (MTUOC-eval.exe if you're using the Windows executable version) from the file browser. The programs can also be started from the terminal. Once started, the following user interface is shown:
 
 ![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval.PNG)
 
