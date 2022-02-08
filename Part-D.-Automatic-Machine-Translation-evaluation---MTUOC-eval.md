@@ -158,3 +158,14 @@ WER:       0.4393
 
 If we indicate an output file with --outfile option, an Excel and text file will be created as in the version with GUI. If we want to include the source segments we should indicate the source file with the --source option.
  
+# Practical part
+
+Downlpad MTUOC-eval, either from its repository ([https://github.com/aoliverg/MTUOC-eval](https://github.com/aoliverg/MTUOC-eval)) or the executable version for Windows from [http://lpg.uoc.edu/MTUOC/MTUOC-eval-2.0-win.zip](http://lpg.uoc.edu/MTUOC/MTUOC-eval-2.0-win.zip).
+
+In the files from this repository, in the folder PartD-files, you can find several evaluation sets to evaluate Apertium fore the following language pairs: [eng-cat](https://github.com/aoliverg/a_practical_course_on_machine_translation/tree/main/partD-files/eng-cat), [eng-spa](https://github.com/aoliverg/a_practical_course_on_machine_translation/tree/main/partD-files/eng-spa), [fra-cat](https://github.com/aoliverg/a_practical_course_on_machine_translation/tree/main/partD-files/fra-cat), [fra-spa](https://github.com/aoliverg/a_practical_course_on_machine_translation/tree/main/partD-files/fra-spa) y [spa-cat](https://github.com/aoliverg/a_practical_course_on_machine_translation/tree/main/partD-files/spa-cat). Each directory contains three files (if we take as example the directory eng-cat):
+
+* eval.en: The segments in the source language, English in this example.
+* eval.ca: The segments in the target language, Catalan in this example. This file should be used as reference.
+* eval.en-Apertium.ca: The segments in the source language automatically translated using Apertium to the target language. This file should be used as hyphotesis. 
+
+Evaluate at least two language pairs using MTUOC-eval and the provided evaluation sets.
