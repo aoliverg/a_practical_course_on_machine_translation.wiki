@@ -1,6 +1,6 @@
 # Prerequisitos
 
-MTUOC-eval está desarrollado en Python 3 y se distribuye tanto como código Python como en versión ejecutable para Windows. El programa se puede obtener de Github en el siguiente enlace: [https://github.com/aoliverg/MTUOC-eval](https://github.com/aoliverg/MTUOC-eval]. Para ejecutar la versión Pyhton es necesario tener el intérprete de Python 3 en el ordenador. Si utilizas Linux o Mac, probablemente ya tengas el intérprete instalado. El intéprete se puede obtener gratuitamente de [https://www.python.org/downloads/](https://www.python.org/downloads/). Instala una versión 3 adecuada para tu sistema operativo. Si utilizas Windows puedes utilizar directamente la versión ejecutable para Windows del programa de evaluación. La versión para Windows se puede descargar de: [http://lpg.uoc.edu/MTUOC/MTUOC-eval-2.0-win.zip](http://lpg.uoc.edu/MTUOC/MTUOC-eval-2.0-win.zip).
+MTUOC-eval está desarrollado en Python 3 y se distribuye tanto como código Python como en versión ejecutable para Windows. El programa se puede obtener de Github en el siguiente enlace: [https://github.com/aoliverg/MTUOC-eval](https://github.com/aoliverg/MTUOC-eval). Para ejecutar la versión Pyhton es necesario tener el intérprete de Python 3 en el ordenador. Si utilizas Linux o Mac, probablemente ya tengas el intérprete instalado. El intéprete se puede obtener gratuitamente de [https://www.python.org/downloads/](https://www.python.org/downloads/). Instala una versión 3 adecuada para tu sistema operativo. Si utilizas Windows puedes utilizar directamente la versión ejecutable para Windows del programa de evaluación. La versión para Windows se puede descargar de: [http://lpg.uoc.edu/MTUOC/MTUOC-eval-2.0-win.zip](http://lpg.uoc.edu/MTUOC/MTUOC-eval-2.0-win.zip).
 
 La versión Python necesita los siguientes prerequisitos:
 
@@ -34,14 +34,14 @@ Para calcular la métrica TER, MTUOC-eval utiliza [tercom](https://github.com/jh
 
 # Ejecutar MTUOC-eval
 
-MTUOC-eval se distribuye en do versiones:
+MTUOC-eval se distribuye en dos versiones:
 
 * Versión el línea de comandos (MTUOC-eval-lite.py)
 * Versión con interfaz gráfica de ususario (MTUOC-eval.py). Esta versión se distribuye también como ejecutable para Windows.
 
 ## Configuración de MTUOC-eval
 
-Se pueden configurar diversos parámetros de la herramienta editando el archivo config.yaml file. Este archivo se puede editar en cualquier editor de textos. Los parámetros por defecto pueden ser adecuados en la mayoría de las situaciones, de manera que no suele ser necesario configurar la herramienta. El archivo config.yaml contiene la siguiente información:
+Se pueden configurar diversos parámetros de la herramienta editando el archivo config.yaml. Este archivo se puede editar en cualquier editor de textos. Los parámetros por defecto pueden ser adecuados en la mayoría de las situaciones, de manera que no suele ser necesario configurar la herramienta. El archivo config.yaml contiene la siguiente información:
 
 ```
 #For terminal and GUI versions:
@@ -70,16 +70,16 @@ Tokenizers:
 
 ## Ejecución de la versión con interfaz gráfica de usuario
 
-Para poner en marcha la versión con interfaz gráfica se puede hacer doble clic en MTUOC-eval-GUI.py (o MTUOC-eval-GUI.exe si utilizas la versión ejecutable para Windows) en el explorador de archivos. Los programas también se pueden poner en marcha desde el terminal. The programs can also be started from the terminal. Once started, the following user interface is shown:
+Para poner en marcha la versión con interfaz gráfica se puede hacer doble clic en MTUOC-eval.py (o MTUOC-eval.exe si utilizas la versión ejecutable para Windows) en el explorador de archivos. Los programas también se pueden poner en marcha desde el terminal. Una vez puesta en marcha, se aparece la siguiente interfaz de usuario: 
 
 ![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval.PNG)
 
-Tenemos que realizar las siguientes acciones:
+Se tienen que realizar las siguientes acciones:
 
 * Seleccionar las traducciones de referencia utilizando el botón **Select References**.
 * Seleccionar los segmentos traducidos automáticamente utilizando el botón **Select Hypothesis**.
 * Seleccionar el tokenizador para la lengua de llegada seleccionándolo de la lista deslegable **T.L. Tokenizer**. Si no aparece en la lista un tokenizador para la lengua de llegada, se puede utilizar el tokenizador genérico (MTUOC_tokenizer_gen).
-* Marca la casilla **Detailed results" si quiere realizar los cálculos detallados para cada segmento. Si se marca esta opción se creará un archivo MS Excel y un archivo de texto tabulado con los resultados detallados. Ten en cuenta que si el cálculo de todas las métricas para cada segmento es un proceso lento. 
+* Marcar la casilla **Detailed results" si se quieren realizar los cálculos detallados para cada segmento. Si se marca esta casilla se creará un archivo MS Excel y un archivo de texto tabulado con los resultados detallados. Ten en cuenta que el cálculo de todas las métricas para cada segmento es un proceso lento. 
 * Utiliza el botón **Select Detailed** para seleccionar el nombre del archivo que contendrá los resultados detallados. El archivo Excel y de texto tabulado tendrán el mismo nombre pero con extensiones diferentes.
 * Utiliza el botón **Select Source** para seleccionar el archivo que contiene los segmentos en la lengua de partida si quieres incluir estos segmentos en el archivo detallado.
 * Pulsa el botón **Calculate** para iniciar el cálculo de las métricas.
@@ -90,11 +90,11 @@ Una vez finaliza el cálculo (cuando se libera el botón Calculate), ves a la pe
 
 Los resultados se pueden copiar al portapapeles utilizando el botón **Copy to clipboard**.
 
-Si la casilla de selección **Detailed Reults** está marcada, se creará un archivo Excel con dos pestañas. En la pestaña **All* se muestran los valores globales:
+Si la casilla de selección **Detailed Results** está marcada, se creará un archivo Excel con dos pestañas. En la pestaña **All** se muestran los valores globales:
 
 ![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval-excel.all.PNG)
 
-En la pestaña **Detailed** se muestra el segmento en la lengua de partida (si se ha seleccionado el archivo correspondiente a la lengua de partida, si no se ha aseleccionad, la columna aparece vacía), la referencia, el segmento traducido automáticament, las diferencias entre la referencia y el segmento traducido automáticamente y los valores de las diferentes métricas:
+En la pestaña **Detailed** se muestra el segmento en la lengua de partida (si se ha seleccionado el archivo correspondiente a la lengua de partida, si no se ha seleccionado, la columna aparecerá vacía), la referencia, el segmento traducido automáticamente, las diferencias entre la referencia y el segmento traducido automáticamente y los valores de las diferentes métricas:
 
 ![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-eval-excel.detailed.PNG)
 
