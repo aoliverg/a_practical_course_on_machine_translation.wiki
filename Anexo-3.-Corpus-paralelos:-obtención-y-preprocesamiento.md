@@ -65,3 +65,74 @@ Como podemos ver, el número de segmentos es menor ya que habían segmentos repe
 Con este archivo ya podríamos empezar los pasos de entrenamiento del sistema de traducción automática. No obstante, es aconsejable hacer una limpieza del corpus, tal y como se explica en el siguiente apartado:
 
 ## Limpieza del corpus
+
+Una vez tenemos el corpus paralelo en formato texto separado por tabluladores, es interesante realizar un proceso de limpieza antes de empezar los pasos de entrenamiento. Los corpus paralelos pueden presentar diversos problemas: 
+
+* Presencia de caracteres representados por su entidad html/xml. Por ejemplo, nos podemos encontrar con algunos &quot; o &aacute; junto con algunos casos del caracter correspondiente en el corpus.
+* Segmentos vacíos en alguna de las lenguas.
+* Segmentos en lenguas diferentes de las requeridas.
+* Segmentos con un percentage alto de expresiones numéricas.
+* Segmentos con etiquetas XML. Normalmente se entrenan los sistemas con corpus donde se han eliminado estas etiquetas.
+
+El proyecto MTUOC proporciona el programa [MTUOC-clean-parallel-corpus.py](https://raw.githubusercontent.com/aoliverg/MTUOC/master/MTUOC-clean-parallel-corpus/MTUOC-clean-parallel-corpus.py). 
+
+Puedes obtener el programa desde tu Terminal de Linux haciendo:
+
+```wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/MTUOC-clean-parallel-corpus/MTUOC-clean-parallel-corpus.py```
+
+Es posible que en tu sistemas tengas que instalar alguno de los prerequisitos:
+
+```
+sudo pip3 install beautifulsoup4
+sudo pip3 install langid
+```
+
+Podemos ejecutar el programa con -h o --help para obtener las opciones:
+```
+python3 MTUOC-clean-parallel-corpus.py -h
+usage: MTUOC-clean-parallel-corpus.py [-h] -i INPUTFILE -o OUTPUTFILE [-a] [--norm_apos] [--remove_tags]
+                                      [--unescape_html] [--remove_empty] [--remove_short REMOVE_SHORT]
+                                      [--remove_equal] [--remove_NUMPC REMOVE_NUMPC] [--escapeforMoses]
+                                      [--stringFromFile STRINGFROMFILE] [--regexFromFile REGEXFROMFILE]
+                                      [--vSL VSL] [--vTL VTL] [--vSetLanguages VSETLANGUAGES]
+                                      [--vTNOTL VTNOTL] [--noUPPER] [--verbose]
+
+MTUOC program for cleaning tab separated parallel corpora.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i INPUTFILE, --in INPUTFILE
+                        The input file.
+  -o OUTPUTFILE, --out OUTPUTFILE
+                        The output file.
+  -a, --all             Performs default cleaning actions.
+  --norm_apos           Normalize apostrophes.
+  --remove_tags         Removes html/XML tags.
+  --unescape_html       Unescapes html entities.
+  --remove_empty        Removes segments with empty SL or TL segments.
+  --remove_short REMOVE_SHORT
+                        Removes segments with less than the given number of characters.
+  --remove_equal        Removes segments with equal SL or TL segments.
+  --remove_NUMPC REMOVE_NUMPC
+                        Removes segments with a percent of numbers higher than the given.
+  --escapeforMoses      Replaces [ ] and | with entities.
+  --stringFromFile STRINGFROMFILE
+                        Removes segments containing strings from the given file (one string per line).
+  --regexFromFile REGEXFROMFILE
+                        Removes segments matching regular expressions from the given file (one regular
+                        expression per line).
+  --vSL VSL             Verify language of source language segments.
+  --vTL VTL             Verify language of target language segments.
+  --vSetLanguages VSETLANGUAGES
+                        Set the possible languages (separated by ",". For example: en,es,fr,ru,ar,zh.)
+  --vTNOTL VTNOTL       Verify target language not being a given one (to avoid having SL in TL, for
+                        example).
+  --noUPPER             Deletes the segment if it is uppercased (either source or target segment).
+  --verbose             If set, shows the actions on standard output.
+```
+
+La opción -a o --all activa las opciones más comunes: normalización de apóstrofes, eliminación de etiquetas XML, substitución de las entidades html por su carácter correspondiente, eliminación de los segmentos vacíos, eliminación de los segmentos con más del 60% de cifras, eliminación de los segmentos con menos de 10 caracteres, eliminación de los segmentos que tengan el texto de la lengua de partida y de la lengua de llegada iguales, preparar los segmentos para entrenar con Moses (substitución de | [ ] < > por sus entidades html correspondientes, eliminación de los segmentos que estén en mayúsculas.
+
+Las opciones habituales para limpiar un corpus paralelo inglés-español podrían ser:
+
+`python3 MTUOC-clean-parallel-corpus.py -a --vSL en --vTL es --vSetLanguages en,es -i GlobalVoices-eng-spa.txt -o GlobalVoices-LIMPIO-eng-spa.txt`
