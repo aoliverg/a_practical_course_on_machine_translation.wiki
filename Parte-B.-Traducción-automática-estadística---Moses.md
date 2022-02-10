@@ -41,7 +41,7 @@ Entre las herramientas adicionales que se distribuyen con Moses se puede destaca
 * Traducción de webs: una serie de scripts que permiten utilizar moses para traducir páginas web.
 * Herramientas de análisis: visualización de la salida, herramientas de evaluación, etc.
 
-# Entrenamiento de un sistema de traducción automática estadística Moses
+## Entrenamiento de un sistema de traducción automática estadística Moses
 
 En este apartado se explican los pasos básicos de entrenamiento de un sistema Moses. Primero hablaremos de los recursos necesarios, después presentaremos los bloques básicos del entrenamiento y cada uno de los pasos de los procesos. En este apartado la explicación será teórica, pero esta explicación se verá complementada 
 
@@ -53,7 +53,7 @@ Para calcular los modelos de traducción se necesita un corpus paralelo alineado
 
 El modelo de lengua se puede calcular con la parte del corpus paralelo correspondiente a la lengua de llegada, por lo que si disponemos de un corpus paralelo ya podremos entrenar un sistema de traducción automática estadística.
 
-# Bloques básico del proceso de entrenamiento
+## Bloques básico del proceso de entrenamiento
 
 * Preprocesamiento del corpus: tokenización, truecasing y limpieza. La tokenización consiste en la división de cada segmento en unidades léxicas o tokens. El truecasing consiste en poner las palabras en mayúsculas o minúsculas según le corresponda independientemente de su posición. Por ejemplo en inglés o español dejar en mayúsculas únicamente los nombres propios y no las primeras palabras de cada oración. La limpieza consiste en eliminar los segmentos demasiado largos del corpus de entrenamiento.
 * Cálculo del modelo de lengua de la lengua de llegada. Normalmente, una vez calculado el modelo, se binariza para agilizar el acceso al modelo (durante el entrenamiento del modelo de traducción se accede al modelo de lengua).
