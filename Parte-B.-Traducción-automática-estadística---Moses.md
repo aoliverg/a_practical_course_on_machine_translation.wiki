@@ -1,4 +1,6 @@
-# ¿Qué es Moses?
+# Introducción
+
+## ¿Qué es Moses?
 
 [Moses](https://www.statmt.org/moses/) es un sistema de traducción automática estadística que proporciona todas las herramientas necesarias para poder entrenar sistemas y traducir textos con los sistemas entrenados. De hecho es un toolkit completo para el entrenamiento de sistemas de traducción automática estadística y su posterior uso para traducir documentos.
 
@@ -9,15 +11,15 @@ En este capítulo aprenderemos a utilizar Moses utilizando modelos basados en fr
 Aunque la Traducción Automática Neuronal está desplazando progresivamente a los sistemas estadísticos, todavía hay muchos sistema estadísticos basados en Moses operativos.
 
 
-# La traducción automática estadística
+## La traducción automática estadística
 
 Para poder seguir este apartado hay que tener algunas nociones de lo que es la traducción automática estadística. Para seguir adelante conviene leer detenidamente el capítulo *5. Phrase-Based Models* del libro *Statistical Machine Translation* de Philipp Koehn*. Está disponible electrónicamente en la biblioteca de la UOC en el siguiente enlace: (acceso al libro)[https://discovery.biblioteca.uoc.edu/discovery/fulldisplay?docid=alma991000722723506712&context=L&vid=34CSUC_UOC:VU1&lang=ca&search_scope=MyInst_and_CI&adaptor=Local%20Search%20Engine]. Alternativamente podéis leer la introducción a la traducción automática estadística disponible en la documentación de Moses de este [enlace](http://www.statmt.org/moses/?n=Moses.Background)
 
-# ¿Qué herramientas básicas proporciona Moses?
+## ¿Qué herramientas básicas proporciona Moses?
 
 Los dos componentes principales de Moses son los conjuntos de herramientas de entrenamiento y el decodificador. También se distribuyen una gran cantidad de herramientas adicionales y utilidades diversas. Las herramientas de entrenamiento están desarrolladas principalmente el lenguaje Perl y algunas también en C++. Estas herramientas se encargan de tomar los datos de entrada (corpus paralelos y monolingües) y crear con ellos el modelo de traducción. El decodificador es una única aplicación desarrollada en C++, que a partir de un modelo de traducción y una oración de entrada, se encarga de traducir esta oración a la lengua de llegada.
 
-## Las herramientas de entrenamiento:
+### Las herramientas de entrenamiento:
 
 Se pueden dividir en preprocesamiento de los corpus, alineación a nivel de palabra para extraer la tabla de traducción de frases, creación del modelo de lengua (de la lengua de llegada) y herramientas para el tuning.
 
@@ -29,11 +31,11 @@ El modelo de lengua (de llegada) se utiliza para asegurar que la oración traduc
 
 Moses implementa diversos algoritmos de tuning. Mediante este proceso los diversos modelos estadísticos que utiliza el decodificador (el de lengua, el de traducción y el de reordenamiento, por ejemplo) reciben diferentes pesos para producir la mejor traducción posible. Para ello se reserva una parte del corpus de entrenamiento que no ha sido utilizado para entrenar el sistema. Las oraciones de partida de este fragmento del corpus se traducen diversas veces con diferentes pesos de los modelos hasta conseguir que los resultados sean lo más parecido posibles a las traducciones reales.
 
-## El decodificador
+### El decodificador
 
 El decodificador es el elemento que se encarga de encontrar la oración traducida con la mejor puntuación (de acuerdo con los modelos utilizados) correspondiente a una oración de entrada determinada. También puede ofrecer una serie de opciones ordenadas por puntuación y acompañadas con la información detallada para cada una de ellas.
 
-## Herramientas adicionales
+### Herramientas adicionales
 
 Entre las herramientas adicionales que se distribuyen con Moses se puede destacar:
 
@@ -41,11 +43,11 @@ Entre las herramientas adicionales que se distribuyen con Moses se puede destaca
 * Traducción de webs: una serie de scripts que permiten utilizar moses para traducir páginas web.
 * Herramientas de análisis: visualización de la salida, herramientas de evaluación, etc.
 
-## Entrenamiento de un sistema de traducción automática estadística Moses
+### Entrenamiento de un sistema de traducción automática estadística Moses
 
 En este apartado se explican los pasos básicos de entrenamiento de un sistema Moses. Primero hablaremos de los recursos necesarios, después presentaremos los bloques básicos del entrenamiento y cada uno de los pasos de los procesos. En este apartado la explicación será teórica, pero esta explicación se verá complementada 
 
-## Recursos necesarios
+### Recursos necesarios
 
 Para calcular el modelo de lengua se necesita un corpus monolingüe. El modelo de lengua se calcula para la lengua de llegada, por lo que el corpus monolingüe necesario tendrá que ser de la lengua de llegada.
 
@@ -53,11 +55,38 @@ Para calcular los modelos de traducción se necesita un corpus paralelo alineado
 
 El modelo de lengua se puede calcular con la parte del corpus paralelo correspondiente a la lengua de llegada, por lo que si disponemos de un corpus paralelo ya podremos entrenar un sistema de traducción automática estadística.
 
-## Bloques básico del proceso de entrenamiento
+### Bloques básico del proceso de entrenamiento
 
 * Preprocesamiento del corpus: tokenización, truecasing y limpieza. La tokenización consiste en la división de cada segmento en unidades léxicas o tokens. El truecasing consiste en poner las palabras en mayúsculas o minúsculas según le corresponda independientemente de su posición. Por ejemplo en inglés o español dejar en mayúsculas únicamente los nombres propios y no las primeras palabras de cada oración. La limpieza consiste en eliminar los segmentos demasiado largos del corpus de entrenamiento.
 * Cálculo del modelo de lengua de la lengua de llegada. Normalmente, una vez calculado el modelo, se binariza para agilizar el acceso al modelo (durante el entrenamiento del modelo de traducción se accede al modelo de lengua).
 * Cálculo del modelo de traducción. Adicionalmente se puede binarizar, hacer pruning (es decir, reducir el tamaño) y otros procesos adicionales sobre el modelo de traducción. Durante el cálculo del modelo de traducción también se calcula el modelo de reordenamiento.
 * Optimización o pruning: se calculan los parámetros óptimos del sistema.
 
+
+# Parte práctica
+
+
+
+Descargar Moses ya compilado de:
+
+https://github.com/aoliverg/Moses
+
+git clone https://github.com/aoliverg/Moses
+
+En el Anexo 5 se explica cómo obtenerlo y compilarlo por nosotros mismos
+
+sudo cp -r * /Moses /
+
+
+
+wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/MTUOC-corpus-preprocessing/MTUOC-corpus-preprocessing.py
+
+wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/MTUOC-corpus-preprocessing/config-corpus-preprocessing.yaml
+
+
+edit config
+
+wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/training-scripts-moses/Moses-full-training.sh
+
+./Moses-full-training.sh
 
