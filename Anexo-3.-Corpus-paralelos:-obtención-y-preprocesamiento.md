@@ -1,0 +1,67 @@
+# Introducción
+
+Para entrenar sistemas estadísticos y neuronales es imprescindible disponer de corpus paralelos de una calidad y tamaños suficientes (NOTA: es posible entrenar sistemas de traducción automática con corpus monolingües con técnicas de traducción automática no supervisada). En este anexo se explica de dónde obtener y cómo hacer el preprocesamiento básico. Estos pasos de obtención y preprocesamiento serán comunes tanto a para entrenar sistemas estadísticos como para entrenar sistemas neuronales.
+
+En un anexo posterior se explican algunas técnicas para la creación de corpus paralelos a partir de documentos y de páginas web.
+
+# Obtención de corpus paralelos
+
+Existen diversas páginas web que nos permiten descargar corpus paralelos listos para ser utilizados. De entre todas estas páginas web destaca indiscutiblemente una: [OPus Corpus](https://opus.nlpl.eu/) ([Tiedemann, 2012](http://www.lrec-conf.org/proceedings/lrec2012/pdf/463_Paper.pdf)). Esta página recopila centenares de corpus paralelos para una gran variedad de lenguas. Para encontrar corpus paralelos es recomendable el buscador que te permite indicar una lengua de partida y una de llegada y te muestra una tabla con los corpus paralelos disponibles:
+
+![](https://github.com/aoliverg/imageswiki/blob/main/OpusCorpus.PNG)
+
+Desde esta tabla podemos observar el tamaño del corpus y descargar los archivos en diversos formatos. Para el entrenamiento de sistemas de traducción automática nos va a interesar el formato Moses: un archivo de texto para cada lengua, con un segmento en cada línia y alineados entre ellos. Existe ubna correspondencia línea a línea entre el archivo correspondiente a la lengua de partida y el correspondiente a la lengua de llegada.
+
+Para probar los algoritmos de preprocesamiento y el posterior entrenamiento de sistemas es aconsejable empezar con un corpus no demasiado grande. Os propongo que utilicéis el corpus GlobalVoices para el par de lenguas que más os interese. En este ejemplo utilizaré el inglés - español. Recordad que lo tenéis que descargar en formato Moses. El inglés-español lo puedes desargar directamente de este [enlace](https://object.pouta.csc.fi/OPUS-GlobalVoices/v2018q4/moses/en-es.txt.zip).
+
+# Preprocesamiento
+
+En este apartado vamos a explicar cómo realizar los pasos de preprocesamiento que son comunes tanto para sistemas estadístico como para sistemas neuronales.
+
+## Preprocesamiento básico
+
+Una vez descargado el corpus lo tenemos que descomprimir, ya que se bajará en un archivo zip. Para ello, en Terminal, vamos al directorio donde tenemos el archivo y escribimos:
+
+```unzip en-es.txt.zip```
+
+Atención: si tu sistema Linux no tiene instalado unzip y esta instrucción de da un error, puedes instalarlo mediante la siguiente instrucción:
+
+```sudo apt-get install unzip```
+
+Una vez descomprimidos los archivos te aparecen varios, entre ellos (los nombres pueden variar según el par de lenguas o corpus que hayas escogido=:
+
+* GlobalVoices.en-es.en: la parte inglesa del corpus
+* GlobalVoices.en-es.es: la parte española del corpus
+
+Podemos contar el número de segmentos del corpus haciendo:
+
+```
+wc -l GlobalVoices.en-es.??
+  380619 GlobalVoices.en-es.en
+  380619 GlobalVoices.en-es.es
+  761238 total
+```
+
+Como era de esperar, los dos archivos tienen el mismo número de líneas, ya que son paralelos.
+
+Ahora nos interesa convertir este corpus en formato Moses en un corpus en formato de texto tabulado (con paste unimos cada una de las líneas de cada archivo con un tabulador). A la vez que lo hacemos, eliminaremos los repetidos (con sort | uniq) y ordenaremos aleatoriamente el corpus (con shuf):
+
+
+```paste GlobalVoices.en-es.en GlobalVoices.en-es.es | sort | uniq | shuf > GlobalVoices-eng-spa.txt```
+
+Si tu sistema no tiene shuf instalado, escribe:
+
+```apt-get install coreutils```
+
+Ahora podemos contar el número de líneas del archivo resultante:
+
+```
+wc -l GlobalVoices-eng-spa.txt
+355143 GlobalVoices-eng-spa.txt
+```
+
+Como podemos ver, el número de segmentos es menor ya que habían segmentos repetidos.
+
+Con este archivo ya podríamos empezar los pasos de entrenamiento del sistema de traducción automática. No obstante, es aconsejable hacer una limpieza del corpus, tal y como se explica en el siguiente apartado:
+
+## Limpieza del corpus
