@@ -12,7 +12,7 @@ Part B. Statistical Machine Translation - Moses
 
 Part C. Neural Machine Translation - Marian and OpenNMT
 
-Part D. Automatic Machine Translation evaluation - MTUOC-eval
+[Part D. Automatic Machine Translation evaluation - MTUOC-eval](https://github.com/aoliverg/a_practical_course_on_machine_translation/wiki/Part-D.-Automatic-Machine-Translation-evaluation---MTUOC-eval)
 
 Part E. Human Machine Translation evaluation - PosEdiOn
 
@@ -69,7 +69,7 @@ Parte B. Traducción automática estadística - Moses
 
 Parte C. Traducción automática neuronal - Marian y OpenNMT
 
-Parte D. Evaluación automática de sistemas de traducción automática - MTUOC-eval
+[Parte D. Evaluación automática de sistemas de traducción automática - MTUOC-eval](https://github.com/aoliverg/a_practical_course_on_machine_translation/wiki/Parte-D.-Evaluaci%C3%B3n-autom%C3%A1tica-de-sistemas-de-traducci%C3%B3n-autom%C3%A1tica---MTUOC-eval)
 
 Parte E. Evaluación humana de sistemas de traducción automática - PosEdiOn
 
