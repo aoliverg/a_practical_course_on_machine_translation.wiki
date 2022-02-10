@@ -136,3 +136,17 @@ La opción -a o --all activa las opciones más comunes: normalización de apóst
 Las opciones habituales para limpiar un corpus paralelo inglés-español podrían ser:
 
 `python3 MTUOC-clean-parallel-corpus.py -a --vSL en --vTL es --vSetLanguages en,es -i GlobalVoices-eng-spa.txt -o GlobalVoices-LIMPIO-eng-spa.txt`
+
+## Archivos de esta sección
+
+Puedes descargar los archivos preprocesados de esta sección de los siguientes enlaces:
+
+* [GlobalVoices-eng-spa.txt.gz](http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-eng-spa.txt.gz)
+* [GlobalVoices-LIMPIO-eng-spa.txt.gz](http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz)
+
+Nota: Los archivos están comprimidos con gzip. Para descomprimirlos, escribe:
+
+```
+gunzip GlobalVoices-eng-spa.txt.gz
+gunzip GlobalVoices-LIMPIO-eng-spa.txt.gz
+```
