@@ -93,7 +93,14 @@ El preprocesamiento consta de los siguientes pasos:
 ** train: es el que se utiliza para entrenar los modelos.
 ** val: se utiliza para la optimización del sistema.
 ** eval: los segmentos de este fragmento se reservan para la evaluación del sistema.
-* Entrenamiento del *truecaser*. Un *truecaser* es un programa que convierte todas las palabras (*tokens*) de un  segmento en su forma en mayúsculas y minúsculas independientement de la posición de la palabra en la oración. Por ejemplo convierte el segmento *La Primavera llegará pronto a Barcelona.* en *la primavera llegará pronto a Barcelona.* Es importante tener en cuenta que no todas las lenguas tienen caracteres en mayúsculas y minúsculas. En las lenguas sin distinción de mayúsculas y minúsculas (el chino, por ejemplo), ni tiene ningún sentido entrenar y utilizar un *truecaser*
+* Entrenamiento del *truecaser*. Un *truecaser* es un programa que convierte todas las palabras (*tokens*) de un  segmento en su forma en mayúsculas y minúsculas independientement de la posición de la palabra en la oración. Por ejemplo convierte el segmento *La Primavera llegará pronto a Barcelona.* en *la primavera llegará pronto a Barcelona.* Es importante tener en cuenta que no todas las lenguas tienen caracteres en mayúsculas y minúsculas. En las lenguas sin distinción de mayúsculas y minúsculas (el chino, por ejemplo), ni tiene ningún sentido entrenar y utilizar un *truecaser*. El *truecaser* se entrena utilizando el corpus y, opcionalmente, un diccionario de palabras con todas sus formas flexionadas. Se entrena un *truecaser" para la lengua de partida y otro independiente para la lengua de llegada.
+* Una vez entrenado el *truecaser* se aplica al corpus de entrenamiento y de validación.
+* *Tokenización* del corpus de entrenamiento y de validación. El proceso de *tokenización* consiste en dividir todas las unidades léxicas, signos de puntuación y cifras con espacios. Por ejemplo, la oración *Once a society is ready, it's people won't just sit back during a crisis.*, una vez realizado el *truecasing* y el *tokenizado* quedaría: *once a society is ready, it 's people won 't just sit back during a crisis .*
+* Reemplazo de las expresiones numéricas por un código (por defecto @NUM@). Hay que tener en cuenta que el número de expresiones numéricas es infinito y el sistema no podría aprender a traducir cada una de ellas. Por esto se reemplaza por un código y en el momento de la traducción se recupera la expresión numérica original.
+* Reemplazo de los emails por un código (por defecto @EMAIL@).
+* Reemplazo de las URLs por un código (por defecto @URL@).
+
+
 
 
 edit config
