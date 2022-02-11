@@ -275,4 +275,7 @@ Line 0: Additional reporting took 0.000 seconds total
 Line 0: Translation took 1.080 seconds total
 ```
 
+Evidentemente, no querremos ir traduciendo oración a oración escribiéndolas a mano en el terminal, si no que querremos integrar nuestro traductor en alguna aplicación que pueda enviarle oraciones (tal como son, sin *truecase" ni *tokenización*) y que el sistema retorne la traducción tal y como tiene que ser. Veremos cómo sonseguir esto con el servidor MTUOC en el siguiente apartado.
+
+Si no has podido entrenar el motor estadístico, pero quieres probarlo y seguir con las explicaciones, puedes descargar los modelos binarizados con el binario de moses de este enlace: PUJAR I POSAR ENLLAÇ
 
