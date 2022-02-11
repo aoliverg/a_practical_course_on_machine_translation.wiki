@@ -100,12 +100,77 @@ El preprocesamiento consta de los siguientes pasos:
 * Reemplazo de los emails por un código (por defecto @EMAIL@).
 * Reemplazo de las URLs por un código (por defecto @URL@).
 
+Para realizar el preprocesamiento simplemente tendremos que editar el archivo **config-corpus-preprocessing.yaml**. Los archivos yaml son archivos de texto que se pueden editar en cualquier editor de textos. (si estás en un servidor sin interfaz gráfica, puedes utilizar *[nano](https://www.howtogeek.com/howto/42980/the-beginners-guide-to-nano-the-linux-command-line-text-editor/)*). A continuación observamos las líneas que tenemos que cambiar del archivo de configuración:
+
+```MTUOC: /MTUOC```
+
+Esta línia la tienes que cambiar solo si no has puesto los scripts del proyecto MTUOC en la raíz del sistema. Si los tienes en otra ubicación, indícala en esta línea.
+
+```
+preprocess_type: smt
+#one of smt sentencepiece subwordnmt
+```
+
+Se tiene que indicar **smt** para que haga el preprocesamiento adecuado para entrenar sistemas estadísticos.
+
+```corpus: GlobalVoices-LIMPIO-eng-spa.txt```
+
+En esta línea es muy importante indicar el nombre (y la ruta si no se encuentra en el mismo directorio) del corpus que utilizaremos para entrenar.
+
+```
+valsize: 1000
+evalsize: 1000
+```
+
+Estas líneas las tenemos que cambiar si queremos indicar un número diferente de segmentos reservados para el corpus de validació y de evaluación.
+
+```
+SLcode3: eng
+SLcode2: en
+TLcode3: spa
+TLcode2: es
+```
+
+Estas líneas las tenemos que cambiar si trabajamos con lenguas diferentes de las indicadas.
+
+```
+SL_DICT: /MTUOC/eng.dict
+TL_DICT: /MTUOC/spa.dict
+#state None or null.dict if not word form dictionary available for that languages
+```
+
+En estas líneas podemos indicar el diccionario de formas que podemos utilizar para entrenar el *truecaser*. Si no se quiere ninguno, se puede poner None o null.dict.
+
+```
+SL_TOKENIZER: MTUOC_tokenizer_eng
+TL_TOKENIZER: MTUOC_tokenizer_spa
+```
+
+En estas líneas indicamos los *tokenizadores* para la lengua de partida y la lengua de llegada. Si el proyecto MTUOC no dispone d eun tokenizador específico para alguna lengua, se puede indicar el tokenizador genérico MTUOC_tokenizer_gen.
+
+Una vez modificado y guardado el archivo de configuración, se puede iniciar el preprocesamiento del corpus escribiendo:
+
+```python3 MTUOC-corpus-preprocessing.py```
 
 
+Este proceso puede ser algo lento si el corpus de entrenamiento es muy grande. Una vez finalizado el entrenamiento, se habrán generador los siguientes archivos (los códigos de lengua pueden ser diferentes de los indicados si has trabajado con otros pares de lenguas).
 
-edit config
+* tc.en: el modelo de *truecasing* para la lengua de partida.
+* tc.es: el modelo de *truecasing* para la lengua de llegada.
+* train.smt.en: el corpus de entrenamiento preprocesado correspondiente a la lengua de partida.
+* train.smt.es: el corpus de entrenamiento preprocesado correspondiente a la lengua de llegada.
+* val.smt.en: el corpus de validación/optimización preprocesado correspondiente a la lengua de partida.
+* val.smt.es: el corpus de validación/optimización preprocesado correspondiente a la lengua de llegada.
+* eval.en: el corpus de evaluación correspondiente a la lengua de partida. Este corpus no está preprocesado.
+* eval.es: el corpus de evaluación correspondiente a la lengua de llegada. Este corpus no está preprocesado.
 
-wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/training-scripts-moses/Moses-full-training.sh
+## Entrenamiento
+
+El proyecto MTUOC proporciona un script que facilita el entrenamiento con Moses: **Moses-full-training.sh**. Se puede obtener directamente desde el terminal escribiendo:
+
+```wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/training-scripts-moses/Moses-full-training.sh```
+
+Antes de ejecutarlo conviene editarlo para modificar la información que sea necesaria. Sólo tendremos que editar en algunos casos 
 
 ./Moses-full-training.sh
 
