@@ -65,24 +65,27 @@ El modelo de lengua se puede calcular con la parte del corpus paralelo correspon
 
 # Parte práctica
 
+## Obtención de Moses
 
+En el anexo 5 se explican todos los pasos para la descarga y compilación de Moses. Si es la primera vez que utilizas moses NO es necesario que realices todo este proceso. Puedes descargar Moses y las herramientas auxiliares necesarias ya compiladas de [https://github.com/aoliverg/Moses](https://github.com/aoliverg/Moses). Desde un terminal Linux puedes escribir:
 
-Descargar Moses ya compilado de:
+```git clone https://github.com/aoliverg/Moses```
 
-https://github.com/aoliverg/Moses
+Se descargará todo en un directorio que se llama Moses. En los scripts de entrenamiento tendremos que indicar dónde está este directorio. Por defecto los scripts lo buscan en la raíz del sistema, por lo que es aconsejable copiar este directorio entero y todos sus subdirectorios a la raíz del sistea, 
 
-git clone https://github.com/aoliverg/Moses
+```sudo cp -r /Moses/* /```
 
-En el Anexo 5 se explica cómo obtenerlo y compilarlo por nosotros mismos
+Estos componentes son todos los necesarios para entrenar sistemas estadísticos con Moses utilizando los scripts y programas del proyecto MTUOC
 
-sudo cp -r * /Moses /
+## Proprocesamiento del corpus paralelo
 
+Para entrenar Moses necesitaremos un corpus paralelo. En el anexo 3 aprendimos a descargar y preparar un corpus paralelo. Puedes utilizar directamente el corpus que preparaste al realizar la actividad del Anexo 3. también puedes descargar el corpus paralelo preparado y limpio del siguiente enlace: [http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz](http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz).
 
-
+Para preprocesar el corpus no utilizaremos las funcionalidades que proporciona Moses, si no los programas del proyecto MTUOC. Utilizaremos el programa MTUOC-corpus-preprocessing.py que se configura mediante el archivo yaml config-corpus-preprocessing.yaml. Puedes obtener estos achivos directamente desde el terminal haciendo:
+```
 wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/MTUOC-corpus-preprocessing/MTUOC-corpus-preprocessing.py
-
 wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/MTUOC-corpus-preprocessing/config-corpus-preprocessing.yaml
-
+```
 
 edit config
 
