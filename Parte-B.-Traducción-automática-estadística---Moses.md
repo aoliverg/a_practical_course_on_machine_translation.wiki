@@ -81,11 +81,20 @@ Estos componentes son todos los necesarios para entrenar sistemas estadísticos 
 
 Para entrenar Moses necesitaremos un corpus paralelo. En el anexo 3 aprendimos a descargar y preparar un corpus paralelo. Puedes utilizar directamente el corpus que preparaste al realizar la actividad del Anexo 3. también puedes descargar el corpus paralelo preparado y limpio del siguiente enlace: [http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz](http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz).
 
-Para preprocesar el corpus no utilizaremos las funcionalidades que proporciona Moses, si no los programas del proyecto MTUOC. Utilizaremos el programa MTUOC-corpus-preprocessing.py que se configura mediante el archivo yaml config-corpus-preprocessing.yaml. Puedes obtener estos achivos directamente desde el terminal haciendo:
+Para preprocesar el corpus no utilizaremos las funcionalidades que proporciona Moses, si no los programas del proyecto MTUOC. Utilizaremos el programa **MTUOC-corpus-preprocessing.py** que se configura mediante el archivo yaml **config-corpus-preprocessing.yaml**. Puedes obtener estos achivos directamente desde el terminal haciendo:
 ```
 wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/MTUOC-corpus-preprocessing/MTUOC-corpus-preprocessing.py
 wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/MTUOC-corpus-preprocessing/config-corpus-preprocessing.yaml
 ```
+
+El preprocesamiento consta de los siguientes pasos:
+
+* División del corpus de entrenamiento en tres subconjuntos:
+** train: es el que se utiliza para entrenar los modelos.
+** val: se utiliza para la optimización del sistema.
+** eval: los segmentos de este fragmento se reservan para la evaluación del sistema.
+* Entrenamiento del *truecaser*. Un *truecaser* es un programa que convierte todas las palabras (*tokens*) de un  segmento en su forma en mayúsculas y minúsculas independientement de la posición de la palabra en la oración. Por ejemplo convierte el segmento *La Primavera llegará pronto a Barcelona.* en *la primavera llegará pronto a Barcelona.* Es importante tener en cuenta que no todas las lenguas tienen caracteres en mayúsculas y minúsculas. En las lenguas sin distinción de mayúsculas y minúsculas (el chino, por ejemplo), ni tiene ningún sentido entrenar y utilizar un *truecaser*
+
 
 edit config
 
