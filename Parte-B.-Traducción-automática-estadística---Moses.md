@@ -170,7 +170,44 @@ El proyecto MTUOC proporciona un script que facilita el entrenamiento con Moses:
 
 ```wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/training-scripts-moses/Moses-full-training.sh```
 
-Antes de ejecutarlo conviene editarlo para modificar la información que sea necesaria. Sólo tendremos que editar en algunos casos 
+Antes de ejecutarlo conviene editarlo para modificar la información que sea necesaria. Sólo tendremos que editar en algunos casos. Los archivos .sh son archivos de texto que se pueden editar en cualquier editor de textos.
 
-./Moses-full-training.sh
+```
+#MOSES BINARY AND TOOLS DIRECTORY
+MosesDIR="/Moses"
+```
+
+Se tiene que indicar el directorio donde están los binarios de Moses y las herramientas auxiliares. Si se ha puesto en la raíz del sistema, no será necesario modificarlo.
+
+```
+#CORPORA
+trainPrefix="train.smt"
+valPrefix="val.smt"
+```
+
+El prefijo del nombre (lo que viene antes del código de lengua) de los corpus de entrenamiento y validación. Si se han mantenido los nombres por defecto de los scripts de procesamiento, no será necesario editar esta información.
+
+```
+#LANGUAGES
+SL="en"
+TL="es"
+```
+
+Los códigos de lengua de dos letras de la lengua de partida y de llegada.
+
+```
+#LANGUAGE MODEL ORDER
+LMORDER=5
+```
+
+
+Una vez editado este script, tenemos que darle permisos de ejecución:
+
+```chmod +x Moses-full-training.sh```
+
+y ya podemos ejecutarlo.
+
+```./Moses-full-training.sh```
+
+Los procesos de entrenamiento de motores estadísticos son lentos y pueden durant entre diversas horas hasta diversos días. Asegúrate de ejecutarlo en un ordenador que pueda mantenerse encendido sin interrupción durante mucho tiempo.
 
