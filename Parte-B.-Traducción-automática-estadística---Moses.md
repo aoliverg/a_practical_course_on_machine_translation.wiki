@@ -209,5 +209,70 @@ y ya podemos ejecutarlo.
 
 ```./Moses-full-training.sh```
 
-Los procesos de entrenamiento de motores estadísticos son lentos y pueden durant entre diversas horas hasta diversos días. Asegúrate de ejecutarlo en un ordenador que pueda mantenerse encendido sin interrupción durante mucho tiempo.
+Los procesos de entrenamiento de motores estadísticos son lentos y pueden durar entre diversas horas hasta diversos días. Asegúrate de ejecutarlo en un ordenador que pueda mantenerse encendido sin interrupción durante mucho tiempo.
+
+Una vez finalizado el entrenamiento, tendremos el resultado final en el directorio **binarised-model*. 
+
+Si vamos a este directorio
+
+```cd binarised-model```
+
+Y copiamos el binario de moses a este directorio:
+
+```cp /Moses/bin/moses .```
+
+Podemos hacer una primera prueba del motor escribiendo:
+
+```./moses -f moses.ini```
+
+Se cargarán los modelos y al final podremos introducir una oración (que tendrá que estar *truecased* y *tokenizada*; y el sistema nos devolverá una traducción, que también estará *truecased* y *tokenizada*.
+
+```
+Defined parameters (per moses.ini or switch):
+        config: moses.ini
+        distortion-limit: 6
+        feature: UnknownWordPenalty WordPenalty PhrasePenalty PhraseDictionaryCompact name=TranslationModel0 num-features=4 path=phrase-table-bin.minphr input-factor=0 output-factor=0 LexicalReordering name=LexicalReordering0 num-features=6 type=wbe-msd-bidirectional-fe-allff input-factor=0 output-factor=0 path=reordering-table-bin Distortion KENLM name=LM0 factor=0 path=lm.blm.es order=5
+        input-factors: 0
+        mapping: 0 T 0
+        weight: LexicalReordering0= 0.0468484 0.054038 0.072787 0.290838 -0.00976793 0.0507182 Distortion0= 0.0482635 LM0= 0.0832925 WordPenalty0= -0.133909 PhrasePenalty0= 0.0653304 TranslationModel0= 0.0547651 0.0268725 0.0412223 0.0213476 UnknownWordPenalty0= 1
+line=UnknownWordPenalty
+FeatureFunction: UnknownWordPenalty0 start: 0 end: 0
+line=WordPenalty
+FeatureFunction: WordPenalty0 start: 1 end: 1
+line=PhrasePenalty
+FeatureFunction: PhrasePenalty0 start: 2 end: 2
+line=PhraseDictionaryCompact name=TranslationModel0 num-features=4 path=phrase-table-bin.minphr input-factor=0 output-factor=0
+FeatureFunction: TranslationModel0 start: 3 end: 6
+line=LexicalReordering name=LexicalReordering0 num-features=6 type=wbe-msd-bidirectional-fe-allff input-factor=0 output-factor=0 path=reordering-table-bin
+Initializing Lexical Reordering Feature..
+FeatureFunction: LexicalReordering0 start: 7 end: 12
+line=Distortion
+FeatureFunction: Distortion0 start: 13 end: 13
+line=KENLM name=LM0 factor=0 path=lm.blm.es order=5
+FeatureFunction: LM0 start: 14 end: 14
+Loading UnknownWordPenalty0
+Loading WordPenalty0
+Loading PhrasePenalty0
+Loading LexicalReordering0
+Loading Distortion0
+Loading LM0
+Loading TranslationModel0
+Created input-output object : [0.535] seconds
+```
+
+Si por ejemplo ponemos la oración *this is a simple translation example ."
+
+```
+this is a simple translation example .
+Translating: this is a simple translation example .
+Line 0: Initialize search took 0.004 seconds total
+Line 0: Collecting options took 0.054 seconds at moses/Manager.cpp Line 141
+Line 0: Search took 1.021 seconds
+este es un simple ejemplo de traducción .
+BEST TRANSLATION: este es un simple ejemplo de traducción . [1111111]  [total=-2.755] core=(0.000,-8.000,5.000,-1.657,-3.420,-6.120,-5.844,-0.262,-0.192,-3.006,-0.070,-2.108,-1.776,-4.000,-36.838)
+Line 0: Decision rule took 0.000 seconds total
+Line 0: Additional reporting took 0.000 seconds total
+Line 0: Translation took 1.080 seconds total
+```
+
 
