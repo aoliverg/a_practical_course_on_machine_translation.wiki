@@ -89,10 +89,8 @@ wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/MTUOC-corpus-prepro
 
 El preprocesamiento consta de los siguientes pasos:
 
-* División del corpus de entrenamiento en tres subconjuntos:
-** train: es el que se utiliza para entrenar los modelos.
-** val: se utiliza para la optimización del sistema.
-** eval: los segmentos de este fragmento se reservan para la evaluación del sistema.
+* División del corpus de entrenamiento en tres subconjuntos: **train**: es el que se utiliza para entrenar los modelos; **val**: se utiliza para la optimización del sistema; **eval**: los segmentos de este fragmento se reservan para la evaluación del sistema.
+
 * Entrenamiento del *truecaser*. Un *truecaser* es un programa que convierte todas las palabras (*tokens*) de un  segmento en su forma en mayúsculas y minúsculas independientement de la posición de la palabra en la oración. Por ejemplo convierte el segmento *La Primavera llegará pronto a Barcelona.* en *la primavera llegará pronto a Barcelona.* Es importante tener en cuenta que no todas las lenguas tienen caracteres en mayúsculas y minúsculas. En las lenguas sin distinción de mayúsculas y minúsculas (el chino, por ejemplo), ni tiene ningún sentido entrenar y utilizar un *truecaser*. El *truecaser* se entrena utilizando el corpus y, opcionalmente, un diccionario de palabras con todas sus formas flexionadas. Se entrena un *truecaser" para la lengua de partida y otro independiente para la lengua de llegada.
 * Una vez entrenado el *truecaser* se aplica al corpus de entrenamiento y de validación.
 * *Tokenización* del corpus de entrenamiento y de validación. El proceso de *tokenización* consiste en dividir todas las unidades léxicas, signos de puntuación y cifras con espacios. Por ejemplo, la oración *Once a society is ready, it's people won't just sit back during a crisis.*, una vez realizado el *truecasing* y el *tokenizado* quedaría: *once a society is ready, it 's people won 't just sit back during a crisis .*
@@ -275,7 +273,9 @@ Line 0: Additional reporting took 0.000 seconds total
 Line 0: Translation took 1.080 seconds total
 ```
 
-Evidentemente, no querremos ir traduciendo oración a oración escribiéndolas a mano en el terminal, si no que querremos integrar nuestro traductor en alguna aplicación que pueda enviarle oraciones (tal como son, sin *truecase" ni *tokenización*) y que el sistema retorne la traducción tal y como tiene que ser. Veremos cómo sonseguir esto con el servidor MTUOC en el siguiente apartado.
+Evidentemente, no querremos ir traduciendo oración a oración escribiéndolas a mano en el terminal, si no que querremos integrar nuestro traductor en alguna aplicación que pueda enviarle oraciones (tal como son, sin *truecase* ni *tokenización*) y que el sistema retorne la traducción tal y como tiene que ser. Veremos cómo sonseguir esto con el servidor MTUOC en el siguiente apartado.
 
-Si no has podido entrenar el motor estadístico, pero quieres probarlo y seguir con las explicaciones, puedes descargar los modelos binarizados con el binario de moses de este enlace: PUJAR I POSAR ENLLAÇ
+Si no has podido entrenar el motor estadístico, pero quieres probarlo y seguir con las explicaciones, puedes descargar los modelos binarizados con el binario de moses de este enlace: 
+
+
 
