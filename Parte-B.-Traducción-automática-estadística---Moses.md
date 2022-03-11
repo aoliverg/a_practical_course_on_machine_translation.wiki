@@ -275,13 +275,20 @@ Line 0: Translation took 1.080 seconds total
 
 Evidentemente, no querremos ir traduciendo oración a oración escribiéndolas a mano en el terminal, si no que querremos integrar nuestro traductor en alguna aplicación que pueda enviarle oraciones (tal como son, sin *truecase* ni *tokenización*) y que el sistema retorne la traducción tal y como tiene que ser. Veremos cómo sonseguir esto con el servidor MTUOC en el siguiente apartado.
 
-Si no has podido entrenar el motor estadístico, pero quieres probarlo y seguir con las explicaciones, puedes descargar los modelos binarizados con el binario de moses de este enlace: http://lpg.uoc.edu/MT-course/binarised-model-CCMatrix-5M-eng-spa.zip
+Si no has podido entrenar el motor estadístico, pero quieres probarlo y seguir con las explicaciones, puedes descargar los modelos binarizados con el binario de moses de este enlace: [http://lpg.uoc.edu/MT-course/binarised-model-CCMatrix-5M-eng-spa.zip](http://lpg.uoc.edu/MT-course/binarised-model-CCMatrix-5M-eng-spa.zip)
 
 # El servidor MTUOC
 
 Si te has fijado, en el apartado anterior, que si ponemos en marcha un motor Moses directamente, tenemos que introducir cada una de las oraciones una a una y además tienen que estar preprocesadas, es decir, *tokenizadas* y *truecased*. Afortunadamente, Moses puede funcionar también en modo servidor, es decir, ponerse en marcha y esperar que otro programa le vaya pasando peticiones en un protocolo determinado. En este caso, también tendremos que hacer que la aplicación que llame al servidor le pase las oraciones preprocesadas.
 
 El proyecto MTUOC proporciona un servidor, el MTUOC-server, que es capaz de conectarse con diversos servidores de traducción (Moses, en este caso) y comunicarse con otras aplicaciones en muchos protocolos, además de realizar las operaciones de preprocesamiento. En el capítulo *Parte F. Integración de traducción automática en entornos de traducción profesional* se ofrece una explicación muy detallada de cómo crear, configurar y utilizar el servidor MTUOC. En este momento, descarga alguno de estos tres servidores MTUOC que utilizan Moses:
+
+* [http://lpg.uoc.edu/MT-course/MTUOC-Moses-CCMatrix-5M-eng-spa.zip](http://lpg.uoc.edu/MT-course/MTUOC-Moses-CCMatrix-5M-eng-spa.zip)
+* [http://lpg.uoc.edu/MT-course/MTUOC-Moses-MultiUN-5M-eng-spa.zip](http://lpg.uoc.edu/MT-course/MTUOC-Moses-MultiUN-5M-eng-spa.zip)
+* [http://lpg.uoc.edu/MT-course/MTUOC-Moses-CCMatrix-1M-eng-cat.zip](http://lpg.uoc.edu/MT-course/MTUOC-Moses-CCMatrix-1M-eng-cat.zip)
+* [http://lpg.uoc.edu/MT-course/MTUOC-Moses-00-generic-eng-cat.zip](http://lpg.uoc.edu/MT-course/MTUOC-Moses-00-generic-eng-cat.zip)
+
+Una vez descargado, ponlo en marcha como se explica en el apartado F2. Instalación y puesta en marcha del servidor MTUOC y prueba el motor de traduccón siguiendo las instrucciones del apartado F3. Traducción con MTUOC-Translator.
 
 
 
