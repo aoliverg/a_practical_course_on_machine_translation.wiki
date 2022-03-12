@@ -1,7 +1,7 @@
 
-F1. ¿Qué es MTUOC?
+[F1. ¿Qué es MTUOC?](https://github.com/aoliverg/a_practical_course_on_machine_translation/wiki/F1.-%C2%BFQu%C3%A9-es-MTUOC%3F)
 
-F2. Instalación y puesta en marcha del servidor MTUOC
+[F2. Instalación y puesta en marcha del servidor MTUOC](https://github.com/aoliverg/a_practical_course_on_machine_translation/wiki/F2.-Instalaci%C3%B3n-y-puesta-en-marcha-de-MTUOC)
 
 F3. Traducción con MTUOC-Translator
 
