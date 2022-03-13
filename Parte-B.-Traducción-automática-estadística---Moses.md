@@ -55,7 +55,7 @@ Para calcular los modelos de traducción se necesita un corpus paralelo alineado
 
 El modelo de lengua se puede calcular con la parte del corpus paralelo correspondiente a la lengua de llegada, por lo que si disponemos de un corpus paralelo ya podremos entrenar un sistema de traducción automática estadística.
 
-## B2.2. Bloques básico del proceso de entrenamiento
+## B2.2. Bloques básicos del proceso de entrenamiento
 
 * Preprocesamiento del corpus: tokenización, truecasing y limpieza. La tokenización consiste en la división de cada segmento en unidades léxicas o tokens. El truecasing consiste en poner las palabras en mayúsculas o minúsculas según le corresponda independientemente de su posición. Por ejemplo en inglés o español dejar en mayúsculas únicamente los nombres propios y no las primeras palabras de cada oración. La limpieza consiste en eliminar los segmentos demasiado largos del corpus de entrenamiento.
 * Cálculo del modelo de lengua de la lengua de llegada. Normalmente, una vez calculado el modelo, se binariza para agilizar el acceso al modelo (durante el entrenamiento del modelo de traducción se accede al modelo de lengua).
@@ -77,7 +77,7 @@ Se descargará todo en un directorio que se llama Moses. En los scripts de entre
 
 Estos componentes son todos los necesarios para entrenar sistemas estadísticos con Moses utilizando los scripts y programas del proyecto MTUOC
 
-## B3.2. Proprocesamiento del corpus paralelo
+## B3.2. Preprocesamiento del corpus paralelo
 
 Para entrenar Moses necesitaremos un corpus paralelo. En el anexo 3 aprendimos a descargar y preparar un corpus paralelo. Puedes utilizar directamente el corpus que preparaste al realizar la actividad del Anexo 3. también puedes descargar el corpus paralelo preparado y limpio del siguiente enlace: [http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz](http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz).
 
