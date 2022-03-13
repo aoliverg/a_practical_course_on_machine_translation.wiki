@@ -13,7 +13,7 @@ Aunque la Traducción Automática Neuronal está desplazando progresivamente a l
 
 ## B1.2. La traducción automática estadística
 
-Para poder seguir este apartado hay que tener algunas nociones de lo que es la traducción automática estadística. Para seguir adelante conviene leer detenidamente el capítulo *5. Phrase-Based Models* del libro *Statistical Machine Translation* de Philipp Koehn*. Está disponible electrónicamente en la biblioteca de la UOC en el siguiente enlace: (acceso al libro)[https://discovery.biblioteca.uoc.edu/discovery/fulldisplay?docid=alma991000722723506712&context=L&vid=34CSUC_UOC:VU1&lang=ca&search_scope=MyInst_and_CI&adaptor=Local%20Search%20Engine]. Alternativamente podéis leer la introducción a la traducción automática estadística disponible en la documentación de Moses de este [enlace](http://www.statmt.org/moses/?n=Moses.Background)
+Para poder seguir este apartado hay que tener algunas nociones de lo que es la traducción automática estadística. Para seguir adelante conviene leer detenidamente el capítulo *5. Phrase-Based Models* del libro *Statistical Machine Translation* de Philipp Koehn*. Está disponible electrónicamente en la biblioteca de la UOC en el siguiente enlace: [acceso al libro](https://discovery.biblioteca.uoc.edu/discovery/fulldisplay?docid=alma991000722723506712&context=L&vid=34CSUC_UOC:VU1&lang=ca&search_scope=MyInst_and_CI&adaptor=Local%20Search%20Engine). Alternativamente podéis leer la introducción a la traducción automática estadística disponible en la documentación de Moses de este [enlace](http://www.statmt.org/moses/?n=Moses.Background)
 
 ## B1.3. ¿Qué herramientas básicas proporciona Moses?
 
