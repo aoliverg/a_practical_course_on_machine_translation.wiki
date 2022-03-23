@@ -83,8 +83,7 @@ Para entrenar Moses necesitaremos un corpus paralelo. En el anexo 3 aprendimos a
 
 Para preprocesar el corpus no utilizaremos las funcionalidades que proporciona Moses, si no los programas del proyecto MTUOC. Utilizaremos el programa **MTUOC-corpus-preprocessing.py** que se configura mediante el archivo yaml **config-corpus-preprocessing.yaml**. Puedes obtener estos achivos directamente desde el terminal haciendo:
 ```
-wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/MTUOC-corpus-preprocessing/MTUOC-corpus-preprocessing.py
-wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/MTUOC-corpus-preprocessing/config-corpus-preprocessing.yaml
+git clone https://github.com/aoliverg/MTUOC-corpus-preprocessing.git
 ```
 
 El preprocesamiento consta de los siguientes pasos:
@@ -143,8 +142,17 @@ En estas líneas podemos indicar el diccionario de formas que podemos utilizar p
 SL_TOKENIZER: MTUOC_tokenizer_eng
 TL_TOKENIZER: MTUOC_tokenizer_spa
 ```
-
 En estas líneas indicamos los *tokenizadores* para la lengua de partida y la lengua de llegada. Si el proyecto MTUOC no dispone d eun tokenizador específico para alguna lengua, se puede indicar el tokenizador genérico MTUOC_tokenizer_gen.
+
+Dado que para entrenar sistemas estadísticos no es necesario proporcionar el corpus alineado a nivel de palabra, si puede desactivar esta opción editando las siguientes líneas:
+
+```
+GUIDED_ALIGNMENT: False
+...
+GUIDED_ALIGNMENT_VALID: False
+```
+
+Si lo prefieres, puedes descargar el archivo de configuración desde el [directorio PartB-files](https://github.com/aoliverg/a_practical_course_on_machine_translation/tree/main/partB-files) de este repositorio
 
 Una vez modificado y guardado el archivo de configuración, se puede iniciar el preprocesamiento del corpus escribiendo:
 
