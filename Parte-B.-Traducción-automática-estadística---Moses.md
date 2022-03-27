@@ -77,9 +77,36 @@ Se descargará todo en un directorio que se llama Moses. En los scripts de entre
 
 Estos componentes son todos los necesarios para entrenar sistemas estadísticos con Moses utilizando los scripts y programas del proyecto MTUOC
 
-## B3.2. Preprocesamiento del corpus paralelo
+## B3.2. Scripts y programas del proyecto MTUOC
 
-Para entrenar Moses necesitaremos un corpus paralelo. En el anexo 3 aprendimos a descargar y preparar un corpus paralelo. Puedes utilizar directamente el corpus que preparaste al realizar la actividad del Anexo 3. también puedes descargar el corpus paralelo preparado y limpio del siguiente enlace: [http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz](http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz).
+El proyecto MTUOC proporciona toda una serie de programas y scripts auxiliares que son necesarios para ejecutar diversos de sus componentes. Todos estos scripts y programas se pueden obtener de Github: [https://github.com/aoliverg/MTUOC](https://github.com/aoliverg/MTUOC). También puedes obtenerlos en un terminal de Linux haciendo:
+
+```
+git clone https://github.com/aoliverg/MTUOC
+```
+
+Una vez hecho esto tendrás un directorio llamado MTUOC que contiene todos los componentes auxiliares. Es conveniente tener estos programas accesibles de manera fácil en tu ordendador. Por defecto los programas del proyecto MTUOC esperan encontrar estos scripts auxiliares en el un subdirectorio del directorio raíz que se llame MTUOC (si prefieres otra ubicación puedes escoger otra pero tendrás que editar los archivos de configuración de algunos programas). Para mover la carpeta MTUOC que has descargado al directorio raíz tienes que hacer:
+
+```
+sudo mv MTUOC /
+```
+
+Y te pedirá la contraseña de administrador (será la tuya si es que tienes permisos de administración).
+
+
+## B3.3. Preprocesamiento del corpus paralelo
+
+Para entrenar Moses necesitaremos un corpus paralelo. En el anexo 3 aprendimos a descargar y preparar un corpus paralelo. Puedes utilizar directamente el corpus que preparaste al realizar la actividad del Anexo 3. también puedes descargar el corpus paralelo preparado y limpio del siguiente enlace: [http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz](http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz). Puedes obtenerlo desde el terminal haciendo:
+
+```
+wget http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz
+```
+
+Recuerda descomprimir el archivo haciendo:
+
+```
+gunzip GlobalVoices-LIMPIO-eng-spa.txt.gz
+```
 
 Para preprocesar el corpus no utilizaremos las funcionalidades que proporciona Moses, si no los programas del proyecto MTUOC. Utilizaremos el programa **MTUOC-corpus-preprocessing.py** que se configura mediante el archivo yaml **config-corpus-preprocessing.yaml**. Puedes obtener estos achivos directamente desde el terminal haciendo:
 ```
@@ -115,6 +142,11 @@ Se tiene que indicar **smt** para que haga el preprocesamiento adecuado para ent
 En esta línea es muy importante indicar el nombre (y la ruta si no se encuentra en el mismo directorio) del corpus que utilizaremos para entrenar.
 
 ```
+from_train_val: False
+```
+Es importante poner a False esta opción. Si se pone en True espera encontrar ya creados los subcorpus de entrenamiento (train) y validación/optimización.
+
+```
 valsize: 1000
 evalsize: 1000
 ```
@@ -140,9 +172,11 @@ En estas líneas podemos indicar el diccionario de formas que podemos utilizar p
 
 ```
 SL_TOKENIZER: MTUOC_tokenizer_eng
+TOKENIZE_SL: True
 TL_TOKENIZER: MTUOC_tokenizer_spa
+TOKENIZE_TL: True
 ```
-En estas líneas indicamos los *tokenizadores* para la lengua de partida y la lengua de llegada. Si el proyecto MTUOC no dispone d eun tokenizador específico para alguna lengua, se puede indicar el tokenizador genérico MTUOC_tokenizer_gen.
+En estas líneas indicamos los *tokenizadores* para la lengua de partida y la lengua de llegada. Si el proyecto MTUOC no dispone d eun tokenizador específico para alguna lengua, se puede indicar el tokenizador genérico MTUOC_tokenizer_gen. Además tenemos que poner las opciones *TOKENIZE_SL* y *TOKENIZE_TL* en True.
 
 Dado que para entrenar sistemas estadísticos no es necesario proporcionar el corpus alineado a nivel de palabra, si puede desactivar esta opción editando las siguientes líneas:
 
@@ -170,7 +204,7 @@ Este proceso puede ser algo lento si el corpus de entrenamiento es muy grande. U
 * eval.en: el corpus de evaluación correspondiente a la lengua de partida. Este corpus no está preprocesado.
 * eval.es: el corpus de evaluación correspondiente a la lengua de llegada. Este corpus no está preprocesado.
 
-## B.3.3. Entrenamiento
+## B.3.4. Entrenamiento
 
 El proyecto MTUOC proporciona un script que facilita el entrenamiento con Moses: **Moses-full-training.sh**. Se puede obtener directamente desde el terminal escribiendo:
 
