@@ -208,7 +208,7 @@ Este proceso puede ser algo lento si el corpus de entrenamiento es muy grande. U
 
 El proyecto MTUOC proporciona un script que facilita el entrenamiento con Moses: **Moses-full-training.sh**. Se puede obtener directamente desde el terminal escribiendo:
 
-```wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/training-scripts-moses/Moses-full-training.sh```
+```wget https://raw.githubusercontent.com/aoliverg/MTUOC-training-scripts/main/Moses/Moses-full-training.sh```
 
 Antes de ejecutarlo conviene editarlo para modificar la información que sea necesaria. Sólo tendremos que editar en algunos casos. Los archivos .sh son archivos de texto que se pueden editar en cualquier editor de textos.
 
