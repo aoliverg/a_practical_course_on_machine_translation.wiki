@@ -81,15 +81,11 @@ Estos componentes son todos los necesarios para entrenar sistemas estadísticos 
 
 El proyecto MTUOC proporciona toda una serie de programas y scripts auxiliares que son necesarios para ejecutar diversos de sus componentes. Todos estos scripts y programas se pueden obtener de Github: [https://github.com/aoliverg/MTUOC](https://github.com/aoliverg/MTUOC). También puedes obtenerlos en un terminal de Linux haciendo:
 
-```
-git clone https://github.com/aoliverg/MTUOC
-```
+```git clone https://github.com/aoliverg/MTUOC```
 
 Una vez hecho esto tendrás un directorio llamado MTUOC que contiene todos los componentes auxiliares. Es conveniente tener estos programas accesibles de manera fácil en tu ordendador. Por defecto los programas del proyecto MTUOC esperan encontrar estos scripts auxiliares en el un subdirectorio del directorio raíz que se llame MTUOC (si prefieres otra ubicación puedes escoger otra pero tendrás que editar los archivos de configuración de algunos programas). Para mover la carpeta MTUOC que has descargado al directorio raíz tienes que hacer:
 
-```
-sudo mv MTUOC /
-```
+```sudo mv MTUOC /```
 
 Y te pedirá la contraseña de administrador (será la tuya si es que tienes permisos de administración).
 
@@ -98,20 +94,15 @@ Y te pedirá la contraseña de administrador (será la tuya si es que tienes per
 
 Para entrenar Moses necesitaremos un corpus paralelo. En el anexo 3 aprendimos a descargar y preparar un corpus paralelo. Puedes utilizar directamente el corpus que preparaste al realizar la actividad del Anexo 3. también puedes descargar el corpus paralelo preparado y limpio del siguiente enlace: [http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz](http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz). Puedes obtenerlo desde el terminal haciendo:
 
-```
-wget http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz
-```
+```wget http://lpg.uoc.edu/MT-course/Annex3/GlobalVoices-LIMPIO-eng-spa.txt.gz```
 
 Recuerda descomprimir el archivo haciendo:
 
-```
-gunzip GlobalVoices-LIMPIO-eng-spa.txt.gz
-```
+```gunzip GlobalVoices-LIMPIO-eng-spa.txt.gz```
 
 Para preprocesar el corpus no utilizaremos las funcionalidades que proporciona Moses, si no los programas del proyecto MTUOC. Utilizaremos el programa **MTUOC-corpus-preprocessing.py** que se configura mediante el archivo yaml **config-corpus-preprocessing.yaml**. Puedes obtener estos achivos directamente desde el terminal haciendo:
-```
-git clone https://github.com/aoliverg/MTUOC-corpus-preprocessing.git
-```
+
+```git clone https://github.com/aoliverg/MTUOC-corpus-preprocessing.git```
 
 El preprocesamiento consta de los siguientes pasos:
 
@@ -141,9 +132,7 @@ Se tiene que indicar **smt** para que haga el preprocesamiento adecuado para ent
 
 En esta línea es muy importante indicar el nombre (y la ruta si no se encuentra en el mismo directorio) del corpus que utilizaremos para entrenar.
 
-```
-from_train_val: False
-```
+```from_train_val: False```
 Es importante poner a False esta opción. Si se pone en True espera encontrar ya creados los subcorpus de entrenamiento (train) y validación/optimización.
 
 ```
