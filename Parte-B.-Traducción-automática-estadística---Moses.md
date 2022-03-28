@@ -319,7 +319,7 @@ El proyecto MTUOC proporciona un servidor, el MTUOC-server, que es capaz de cone
 * [http://lpg.uoc.edu/MT-course/MTUOC-Moses-CCMatrix-1M-eng-cat.zip](http://lpg.uoc.edu/MT-course/MTUOC-Moses-CCMatrix-1M-eng-cat.zip)
 * [http://lpg.uoc.edu/MT-course/MTUOC-Moses-00-generic-eng-cat.zip](http://lpg.uoc.edu/MT-course/MTUOC-Moses-00-generic-eng-cat.zip)
 
-Una vez descargado, ponlo en marcha como se explica en el apartado F2. Instalación y puesta en marcha del servidor MTUOC y prueba el motor de traduccón siguiendo las instrucciones del apartado F3. Traducción con MTUOC-Translator.
+Una vez descargado, ponlo en marcha como se explica en el apartado [F2. Instalación y puesta en marcha del servidor MTUOC](https://github.com/aoliverg/a_practical_course_on_machine_translation/wiki/F2.-Instalaci%C3%B3n-y-puesta-en-marcha-de-MTUOC) y prueba el motor de traducción siguiendo las instrucciones del apartado [F3. Traducción con MTUOC-Translator](https://github.com/aoliverg/a_practical_course_on_machine_translation/wiki/F3.-Traducci%C3%B3n-con-MTUOC-Translator).
 
 
 
