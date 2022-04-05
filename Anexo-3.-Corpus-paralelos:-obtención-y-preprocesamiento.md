@@ -74,11 +74,11 @@ Una vez tenemos el corpus paralelo en formato texto separado por tabuladores, es
 * Segmentos con un percentage alto de expresiones numéricas.
 * Segmentos con etiquetas XML. Normalmente se entrenan los sistemas con corpus donde se han eliminado estas etiquetas.
 
-El proyecto MTUOC proporciona el programa [MTUOC-clean-parallel-corpus.py](https://raw.githubusercontent.com/aoliverg/MTUOC/master/MTUOC-clean-parallel-corpus/MTUOC-clean-parallel-corpus.py). 
+El proyecto MTUOC proporciona el programa [MTUOC-clean-parallel-corpus.py](https://github.com/aoliverg/MTUOC-clean-parallel-corpus). 
 
 Puedes obtener el programa desde tu Terminal de Linux haciendo:
 
-```wget https://raw.githubusercontent.com/aoliverg/MTUOC/master/MTUOC-clean-parallel-corpus/MTUOC-clean-parallel-corpus.py```
+```wget https://raw.githubusercontent.com/aoliverg/MTUOC-clean-parallel-corpus/main/MTUOC-clean-parallel-corpus.py```
 
 Es posible que en tu sistemas tengas que instalar alguno de los prerequisitos:
 
