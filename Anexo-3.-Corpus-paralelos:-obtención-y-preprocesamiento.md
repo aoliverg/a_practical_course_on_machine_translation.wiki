@@ -66,7 +66,7 @@ Con este archivo ya podríamos empezar los pasos de entrenamiento del sistema de
 
 ## Limpieza del corpus
 
-Una vez tenemos el corpus paralelo en formato texto separado por tabluladores, es interesante realizar un proceso de limpieza antes de empezar los pasos de entrenamiento. Los corpus paralelos pueden presentar diversos problemas: 
+Una vez tenemos el corpus paralelo en formato texto separado por tabuladores, es interesante realizar un proceso de limpieza antes de empezar los pasos de entrenamiento. Los corpus paralelos pueden presentar diversos problemas: 
 
 * Presencia de caracteres representados por su entidad html/xml. Por ejemplo, nos podemos encontrar con algunos &quot; o &aacute; junto con algunos casos del caracter correspondiente en el corpus.
 * Segmentos vacíos en alguna de las lenguas.
