@@ -1,3 +1,5 @@
+[traduït per Gemma Ruiz Panosa]
+
 # Prerequisits
 
 MTUOC-eval està desenvolupat en Python 3 i es distribueix tant com a codi Python com en versió executable per a Windows. El programa es pot obtenir de Github en el següent enllaç: [https://github.com/aoliverg/MTUOC-eval](https://github.com/aoliverg/MTUOC-eval). Per executar la versió Pyhton cal tenir l'intèrpret de Python 3 a l'ordinador. Si utilitzes Linux o Mac, probablement ja tinguis l'intèrpret instal·lat. L'intèrpret es pot obtenir gratuïtament de [https://www.python.org/downloads/](https://www.python.org/downloads/). Instal·la una versió 3 adequada pel teu sistema operatiu. Si utilitzes Windows pots utilitzar directament la versió executable per a Windows del programa d'avaluació. La versió per a Windows es pot descarregar de: [http://lpg.uoc.edu/MTUOC/MTUOC-eval-2.0-win.zip](http://lpg.uoc.edu/MTUOC/MTUOC-eval-2.0-win.zip).
