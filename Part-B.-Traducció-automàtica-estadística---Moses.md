@@ -1,4 +1,6 @@
-a# B1\. Introducció
+[Traduït del castellà per Gemma Ruiz Panosa]
+
+# B1. Introducció
 
 ## B1.1. Què és Moses?
 
