@@ -90,6 +90,11 @@ You can try the API with:
         curl " http://localhost:8045/translate?q=world&source=en&target=it&context=computer " | python -mjson.tool
 ```
 
+Es muy importante tener en cuenta que el script mmt es un programa en Python que espera que se ejectue con Python versión 2. Si en nuestro sistema python llama por defecto a Python 2, el script funcionará correctamente. Si en nuestro sistema, para llamar a Pyhton versión 2 tenemos que escribir python2, para ejecutar ModernMT tendremos que escribir
+
+```python2 mmt ........```
+
+
 Podemos probar este motor de traducción automática con las herramientas de Okapi o con MTUOC-Translator ([https://github.com/aoliverg/MTUOC-translator](https://github.com/aoliverg/MTUOC-translator)). Descargad la aplicación y en la primera pestaña poned los datos de acceso:
 
 
