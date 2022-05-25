@@ -18,6 +18,8 @@ Parte E. Evaluación humana de sistemas de traducción automática - PosEdiOn
 
 [Parte F. Integración de traducción automática en entornos de traducción profesional](https://github.com/aoliverg/a_practical_course_on_machine_translation/wiki/F.-Integraci%C3%B3n-de-traducci%C3%B3n-autom%C3%A1tica-con-MTUOC-en-entornos-de-traducci%C3%B3n-profesional)
 
+Parte G. ModernMT
+
 [Anexo 1. Utilizando Linux en tu ordenador](https://github.com/aoliverg/a_practical_course_on_machine_translation/wiki/Anexo-1.-Utilizando-Linux-en-tu-ordenador)
 
 [Anexo 2. Instrucciones básicas de Unix](https://github.com/aoliverg/a_practical_course_on_machine_translation/wiki/Annex-2.-Instruccions-b%C3%A0siques-de-Unix)
@@ -45,6 +47,8 @@ Part C. Traducció automàtica neuronal - Marian i OpenNMT
 Part E. Avaluació humana de sistemes de traducció automàtica - PosEdiOn
 
 Part F. Integració de traducció automàtica en entorns de traducció professional
+
+Parte G. ModernMT
 
 Annex 1. Fent servir Linux en el teu ordinador
 
@@ -74,6 +78,8 @@ Part C. Neural Machine Translation - Marian and OpenNMT
 Part E. Human Machine Translation evaluation - PosEdiOn
 
 Part F. Integration of Machine Translation in professional translation environments
+
+Parte G. ModernMT
 
 Annex 1. Using Linux in your computer
 
