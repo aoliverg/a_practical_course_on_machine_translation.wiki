@@ -213,288 +213,135 @@ Con la versión 2.5 también es posible entrenar sistemas neuronales. Por defect
 
 Para entrenar sistemas neuronales es necesario disponer de un unidades GPU y una serie de librerías instaladas en el sistema.
 
-3. ModernMT (últimas versiones)
+## G3. ModernMT (últimas versiones)
 
+Desde [https://github.com/modernmt/modernmt/releases](https://github.com/modernmt/modernmt/releases) podemos acceder a todas las versiones publicadas de ModernMT. En el momento de escribir estos materiales la última versión era la ModernMT v4.9.5. Si descargamos la última versión y tenemos todos los prerequisitos instalados, podremos entrenar un sistema haciendo:
 
-
-
-
-Desde https://github.com/modernmt/modernmt/releases podemos acceder a todas las versiones publicadas de ModernMT. En el momento de escribir estos materiales la última versión era la ModernMT v4.9.5. Si descargamos la última versión y tenemos todos los prerequisitos instalados, podremos entrenar un sistema haciendo:
-
-
-
-./mmt create en it examples/data/train --train-steps 10000
-
-
+```./mmt create en it examples/data/train --train-steps 10000```
 
 En las versiones actuales solo es posible entrenar sistemas neuronales, por lo que tendremos que disponer de unidades GPU y tener todos los requisitos instalados para que el sistema detecte la GPU. Si el sistema no detecta una GPU aparecerá el mensaje:
 
-
-
-WARNING: No GPU for Neural engine trining, the process will take very long time to complete.
-
-
-
-
+```WARNING: No GPU for Neural engine trining, the process will take very long time to complete.```
 
 En este caso, lo mejor es detener el entrenamiento y solucionar el problema de configuración.
 
-
-
-
-
 4. ModernMT en Docker
-
-
 
 Como hemos podido ver, la instalación de los prerequisitos de ModernMT (y lo mismo aplica a otros toolkits de traducción automática neuronal), pueden llegar a ser complicados y requerir un tiempo importante de instalación y ajuste de todas las dependencias. En este apartado vamos a introducir Docker, un sistema de gestión de contenedores que funcionan de manera similar a máquinas virtuales (no son exactamente máquinas virtuales pero el concepto es similar).
 
-
-
-
-
-4.1. Instalación de Docker en Ubuntu
-
-
+### G4.1. Instalación de Docker en Ubuntu
 
 Pongo unos apuntes sobre la instalación de Docker a modo de documentación, ya que probablemente ya esté instalado en el servidor que estés utilizando.
 
-
-
-La información se detalla en: https://docs.docker.com/engine/install/ubuntu/
-
-
+La información se detalla en: [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
 
 Y los pasos son los siguientes:
 
-
-
+```
 sudo apt-get update
-
-
-
 sudo apt-get install ca-certificates curl gnupg lsb-release
-
-
-
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
-
-
-
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-
-
-
 sudo apt-get update
-
-
-
 sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin
+```
 
+Ahora ya tenemos Docker instalado en el sistema, pero vamos a tener que realizar unas configuraciones adicionales para que la GPU también esté disponible dentro de los contenedores de Docker. ([https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html))
 
-
-
-
-Ahora ya tenemos Docker instalado en el sistema, pero vamos a tener que realizar unas configuraciones adicionales para que la GPU también esté disponible dentro de los contenedores de Docker. (https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html)
-
-
-
+```
 distribution=$(. /etc/os-release;echo $ID$VERSION_ID) 
 && curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg 
 && curl -s -L [https://nvidia.github.io/libnvidia-container/$distribution/libnvidia-container.list](https://nvidia.github.io/libnvidia-container/%24distribution/libnvidia-container.list) | 
 sed 's#deb [https://#deb](https:/#deb) [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] [https://#g](https:/#g) ' | 
 sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
 
-
-
 sudo apt-get update
-
-
-
 sudo apt-get install -y nvidia-docker2
-
-
-
 sudo systemctl restart docker
-
-
-
+```
 Ahora podemos ejecutar la siguiente instrucción para comprobar que tenemos la GPU disponible en Docker:
 
-
-
-
-
-sudo docker run --rm --gpus all nvidia/cuda:11.0.3-base-ubuntu20.04 nvidia-smi
-
-
-
-
+```sudo docker run --rm --gpus all nvidia/cuda:11.0.3-base-ubuntu20.04 nvidia-smi```
 
 Que mostrará en patalla:
 
-
-
+```
 Tue May 24 09:35:55 2022
-
 +-----------------------------------------------------------------------------+
-
 | NVIDIA-SMI 470.129.06   Driver Version: 470.129.06   CUDA Version: 11.4     |
-
 |-------------------------------+----------------------+----------------------+
-
 | GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
-
 | Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
-
 |                               |                      |               MIG M. |
-
 |===============================+======================+======================|
-
 |   0  NVIDIA GeForce ...  Off  | 00000000:01:00.0 Off |                  N/A |
-
 | 27%   42C    P8    15W / 250W |     16MiB / 11016MiB |      0%      Default |
-
 |                               |                      |                  N/A |
-
 +-------------------------------+----------------------+----------------------+
-
-
-
 +-----------------------------------------------------------------------------+
-
 | Processes:                                                                  |
-
 |  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
-
 |        ID   ID                                                   Usage      |
-
 |=============================================================================|
-
 +-----------------------------------------------------------------------------+
+```
 
-
-
-
-
-4.2. Obtención de la imagen de ModernMT
-
-
+### G4.2. Obtención de la imagen de ModernMT
 
 Para obtener una imagen de la última versión de ModernMT se tiene que hacer:
 
-
-
-sudo docker pull modernmt/master
-
-
+```sudo docker pull modernmt/master```
 
 El sistema comprobará si ya tiene la última imagen. Si no la tiene, la descarga y si la tiene aparece un mensaje como el siguiente:
 
-
-
+```
 Using default tag: latest
-
 latest: Pulling from modernmt/master
-
 Digest: sha256:975abdee7ae87025ff2e7262b1182f704d86807f1e8300d28b3906772b229406
-
 Status: Image is up to date for modernmt/master:latest
-
 docker.io/modernmt/master:latest
+```
 
-
-
-
-
-4.3. Puesta en marcha de un contenedor con ModernMT
-
-
+### G4.3. Puesta en marcha de un contenedor con ModernMT
 
 Ahora ya podemos poner en marcha un contenedor que pueda ejecutar ModernMT y que tenga acceso a la GPU escribiendo:
 
-
-
-sudo docker run -it --gpus all modernmt/master bash
-
-
-
-
+```sudo docker run -it --gpus all modernmt/master bash```
 
 Que pone en marcha un terminal con este contenedor:
 
-
-
-root@dd7421e2726c:/opt/mmt# 
-
-
-
-
+```root@dd7421e2726c:/opt/mmt#``` 
 
 Aquí podremos ejectuar ModernMT. Pero  antes vamos a salir escribiendo 
 
-
-
-exit
-
-
+```exit```
 
 Y vamos a volver a entrar pero esta vez mapeando los puertos del ordenador con los del contenedor, de manera que podamos acceder a un servidor que ejecutemos en el contenedor:
 
-
-
-sudo docker run -it --gpus all -p 8045:8045 modernmt/master bash
-
-
-
-
+```sudo docker run -it --gpus all -p 8045:8045 modernmt/master bash```
 
 Ahora podemos poner en marcha un entrenamiento escribiendo:
 
-
-
-./mmt create en it examples/data/train/ --train-steps 10000
-
-
-
-
+```./mmt create en it examples/data/train/ --train-steps 10000```
 
 Y se inicia el proceso de entrenamiento:
 
-
-
+```
 =========== TRAINING STARTED ===========
-
-
-
 ENGINE:   default
-
 LANGUAGE: en > it
 
-
-
 (1/4) Cleaning corpora
-
     (1/6) Cleaning corpora...                                    DONE in 1s
-
     (2/6) De-duplicate corpora...                                DONE in 0s
-
     (3/6) Preprocess corpora...                                  DONE in 1s
-
     (4/6) Creating aligner filter...                             DONE in 1s
-
     (5/6) Scoring corpora...                                     DONE in 0s
-
     (6/6) Apply aligner-based filter...                          DONE in 0s
-
 (1/4) Cleaning corpora DONE in 4s
-
 (2/4) Creating engine
-
 (2/4) Creating engine DONE in 0s
-
 (3/4) Generating binary archives
-
     (1/4) Tokenize corpora...                                    DONE in 1s
-
     (2/4) Training BPE model...
+```
