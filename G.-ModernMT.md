@@ -97,245 +97,121 @@ Es muy importante tener en cuenta que el script mmt es un programa en Python que
 
 Podemos probar este motor de traducción automática con las herramientas de Okapi o con MTUOC-Translator ([https://github.com/aoliverg/MTUOC-translator](https://github.com/aoliverg/MTUOC-translator)). Descargad la aplicación y en la primera pestaña poned los datos de acceso:
 
-
-
-
-
-
+![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-Translator-MMT1.PNG)
 
 Y en la pestaña Test poned una oración de prueba y haced clic en el botón Translate.
 
-
-
-
-
-
-
-
-
+![](https://github.com/aoliverg/imageswiki/blob/main/MTUOC-Translator-MMT2.PNG)
 
 
 ### G2.1. Entrenamiento de un sistema estadístico
 
 
+Podemos entrenar un motor con alguno de los corpus de OpusMT. Para ello creamos un directorio donde poner nuestro corpus, por ejemplo "globalvoices". De OpusCorpus ([https://opus.nlpl.eu/](https://opus.nlpl.eu/)) descargamos por ejemplo el corpus Global Voices inglés-español. Podemos hacer directamente en terminal:
 
-
-
-Podemos entrenar un motor con alguno de los corpus de OpusMT. Para ello creamos un directorio donde poner nuestro corpus, por ejemplo "globalvoices". De OpusCorpus (https://opus.nlpl.eu/) descargamos por ejemplo el corpus Global Voices inglés-español. Podemos hacer directamente en terminal:
-
-
-
-wget https://object.pouta.csc.fi/OPUS-GlobalVoices/v2018q4/moses/en-es.txt.zip
-
-
+```wget https://object.pouta.csc.fi/OPUS-GlobalVoices/v2018q4/moses/en-es.txt.zip```
 
 Ahora podremos descomprimirlo y dejar únicamente los archivos de corpus (los acabados en .es y .es). Una vez tenemos los corpus podremos iniciar el entrenamiento. Es importante destacar que no es necesario llevar a cabo ningún procesamiento del corpus, ya que ModernMT realizará automáticamente todos los pasos de preprocesamiento. Recordemos también que podemos poner más de un corpus y ModernMT los utilizará todos para entrenar y además calculará unos pesos que podrá ajustar si cuando traducimos un segmento proporcionamos también un contexto. Además, como  que ahora estamos estrenando un sistema estadístico, podemos poner también corpus monolingües adicionales de la lengua de llegada, que se utilizaran para el cálculo del modelo de lengua de llegada. Si no se pone ningún corpus monolingüe, utiliza las partes de la lengua de llegada de los corpus paralelos para calcular el modelo de lengua. 
 
+Ahora podemos entrenar el sistema escribiendo (fijaos que ahora damos un nombre al motor entrenado mediante la opción -e):
 
-
-Ahora podemo entrenar el sistema escribiendo (fijaos que ahora damos un nombre al motor entrenado mediante la opción -e):
-
-
-
-./mmt create en es globalvoices/ -e globalvoices-en-es
-
-
+```./mmt create en es globalvoices/ -e globalvoices-en-es```
 
 Y aparecerán una serie de mensajes por pantalla mientras se lleva a cabo el entrenamiento:
 
-
-
-./mmt create en es globalvoices/ -e globalvoices-en-es
-
-
-
+```
 =========== TRAINING STARTED ===========
-
-
-
 ENGINE:  globalvoices-en-es
-
 BILINGUAL CORPORA: 1 documents
-
 MONOLINGUAL CORPORA: 0 documents
-
 LANGS:   en > es
-
-
-
+ 
 INFO: (1 of 6) Corpora cleaning...                                     DONE (in 46s)
-
 INFO: (2 of 6) Corpora pre-processing...                               DONE (in 14s)
-
 INFO: (3 of 6) Context Analyzer training...                            DONE (in 4s)
-
 INFO: (4 of 6) Aligner training...                                     DONE (in 1m 30s)
-
 INFO: (5 of 6) Translation Model training...                           DONE (in 2m 29s)
-
 INFO: (6 of 6) Language Model training...                              DONE (in 2m 57s)
-
-
 
 =========== TRAINING SUCCESS ===========
 
-
-
 You can now start, stop or check the status of the server with command:
-
         ./mmt start|stop|status -e globalvoices-en-es
-
-
+```
 
 Ahora podemos poner en marcha el motor escribiendo:
 
-
-
-./mmt start -e globalvoices-en-es
-
-
+```./mmt start -e globalvoices-en-es```
 
 Y aparecerán los siguientes mensajes por pantalla:
 
-
-
+```
 Starting MMT engine 'globalvoices-en-es'... OK
-
 Loading models... OK
-
-
-
 The MMT engine 'globalvoices-en-es' is ready.
-
-
-
 You can try the API with:
-
         curl " http://localhost:8045/translate?q=world&source=en&target=it&context=computer " | python -mjson.tool
-
-
-
-
+```
 
 ModernMT permite calcular automáticamente algunas métricas de evaluación (concretamente BLEU y Matecat Post-Editing Score) y compararlos con Google Translate. Desafortunadamente, la API que proporciona para traducir con GoogleTranslate el conjunto de evaluación ya no funciona). Para evaluar el motor se puede escribir:
 
-
-
-./mmt evaluate -e globalvoices-en-es
-
-
+```./mmt evaluate -e globalvoices-en-es```
 
 Y aparecerán una serie de mensajes por pantalla:
 
-                                                                                     ============== EVALUATION ==============
-
+```
+============== EVALUATION ==============
 Testing on 1773 lines:   
-
 Preparing corpora...                                                   DONE (in 0s)
-
 Translating with Google Translate...                                   DONE (in 0s)
-
 Translating with MMT...                                                DONE (in 116s)
-
 Calculating Matecat Post-Editing Score...                              DONE (in 4s)
-
 Calculating BLEU Score...                                              DONE (in 0s)
 
 =============== RESULTS ================
-
 Matecat Post-Editing Score: 
-
 MMT                 : 59.54 (Winner)
-
 Google Translate    : Google Translate error (400): API key not valid. Please pass a valid API key.
-
 BLEU Score: 
-
 MMT                 : 36.15 (Winner)
-
 Google Translate    : Google Translate error (400): API key not valid. Please pass a valid API key.
-
 Translation Speed:
-
 MMT                 : 0.33s per sentence (parallelism 5.0x)
-
 Google Translate    : Google Translate error (400): API key not valid. Please pass a valid API key.
-
-
-
-
+```
 
 Como que por ahora estamos entrenando un sistema estadístico, podemos llevar a cabo el proceso de optimización haciendo:
 
-
-
-./mmt tune -e globalvoices-en-es  
-
-
-
-
+``./mmt tune -e globalvoices-en-es```  
 
 Y se iniciará el proceso:
 
-
-
-
-
+```
 ============ TUNING STARTED ============
-
 ENGINE:  globalvoices-en-es
-
 CORPORA: /home/aoliverg/modernMT25/mmt/engines/globalvoices-en-es/data/dev (1 documents)
-
 LANGS:   en > es
-
 INFO: (1 of 4) Corpora tokenization...                                 DONE (in 0s)
-
 INFO: (2 of 4) Merging corpus...                                       DONE (in 0s)
-
 INFO: (3 of 4) Tuning...                                               DONE (in 21m 41s)
-
 INFO: (4 of 4) Applying changes...                                     DONE (in 0s)
 
-                                                                                                          ============ TUNING SUCCESS ============
-
+============ TUNING SUCCESS ============
   Final BLEU: 37.26
-
   You can try the API with: 
-
   curl " [http://localhost:8045/translate?q=hello+world&context=computer](http://localhost:8045/translate?q=hello%2Bworld&context=computer) " | python -mjson.tool 
+```
+
+Como podemos observar, el proceso de optimización (tuning) ha mejorado el BLEU del **36.15** al **37.26**.
 
 
+### G2.2. Entrenamiento de un sistema neuronal
 
+Con la versión 2.5 también es posible entrenar sistemas neuronales. Por defecto los sistemas que se entrenana son estadísiticos, pero si añadimos **-neural** a la instrucción se entrenará un sistema neuronal:
 
-
-Como podemos observar, el proceso de optimización (tuning) ha mejorado el BLEU del 36.15 al 37.26.
-
-
-
-
-
-2.2. Entrenamiento de un sistema neuronal
-
-
-
-
-
-Con la versión 2.5 también es posible entrenar sistemas neuronales. Por defecto los sistemas que se entrenana son estadísiticos, pero si añadimos -neural a la instrucción se entrenará un sistema neuronal:
-
-
-
-
-
-./mmt create en es globalvoices/ -e globalvoices-en-es -neural
-
-
+```./mmt create en es globalvoices/ -e globalvoices-en-es -neural```
 
 Para entrenar sistemas neuronales es necesario disponer de un unidades GPU y una serie de librerías instaladas en el sistema.
-
-
-
-
 
 3. ModernMT (últimas versiones)
 
