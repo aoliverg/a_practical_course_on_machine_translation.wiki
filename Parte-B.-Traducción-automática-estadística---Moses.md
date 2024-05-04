@@ -81,7 +81,7 @@ Estos componentes son todos los necesarios para entrenar sistemas estadísticos 
 
 El proyecto MTUOC proporciona toda una serie de programas y scripts auxiliares que son necesarios para ejecutar diversos de sus componentes. Todos estos scripts y programas se pueden obtener de Github: [https://github.com/aoliverg/MTUOC](https://github.com/aoliverg/MTUOC). También puedes obtenerlos en un terminal de Linux haciendo:
 
-```git clone https://github.com/aoliverg/MTUOC```
+```git clone https://github.com/mtuoc/MTUOC```
 
 Una vez hecho esto tendrás un directorio llamado MTUOC que contiene todos los componentes auxiliares. Es conveniente tener estos programas accesibles de manera fácil en tu ordendador. Por defecto los programas del proyecto MTUOC esperan encontrar estos scripts auxiliares en el un subdirectorio del directorio raíz que se llame MTUOC (si prefieres otra ubicación puedes escoger otra pero tendrás que editar los archivos de configuración de algunos programas). Para mover la carpeta MTUOC que has descargado al directorio raíz tienes que hacer:
 
@@ -102,7 +102,7 @@ Recuerda descomprimir el archivo haciendo:
 
 Para preprocesar el corpus no utilizaremos las funcionalidades que proporciona Moses, si no los programas del proyecto MTUOC. Utilizaremos el programa **MTUOC-corpus-preprocessing.py** que se configura mediante el archivo yaml **config-corpus-preprocessing.yaml**. Puedes obtener estos achivos directamente desde el terminal haciendo:
 
-```git clone https://github.com/aoliverg/MTUOC-corpus-preprocessing.git```
+```git clone https://github.com/mtuoc/MTUOC-corpus-preprocessing.git```
 
 El preprocesamiento consta de los siguientes pasos:
 
@@ -166,14 +166,6 @@ TL_TOKENIZER: MTUOC_tokenizer_spa
 TOKENIZE_TL: True
 ```
 En estas líneas indicamos los *tokenizadores* para la lengua de partida y la lengua de llegada. Si el proyecto MTUOC no dispone d eun tokenizador específico para alguna lengua, se puede indicar el tokenizador genérico MTUOC_tokenizer_gen. Además tenemos que poner las opciones *TOKENIZE_SL* y *TOKENIZE_TL* en True.
-
-Dado que para entrenar sistemas estadísticos no es necesario proporcionar el corpus alineado a nivel de palabra, si puede desactivar esta opción editando las siguientes líneas:
-
-```
-GUIDED_ALIGNMENT: False
-...
-GUIDED_ALIGNMENT_VALID: False
-```
 
 Si lo prefieres, puedes descargar el archivo de configuración desde el [directorio PartB-files](https://github.com/aoliverg/a_practical_course_on_machine_translation/tree/main/partB-files) de este repositorio
 
